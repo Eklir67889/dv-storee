@@ -1,6 +1,10 @@
 name: Copy media into branch
 
 on:
+  push:
+    branches: ["feature/media-import"]
+    paths-ignore:
+      - "media/**"
   workflow_dispatch:
 
 permissions:
@@ -18,14 +22,12 @@ jobs:
           ref: feature/media-import
 
       - name: Clone media repo
-        run: |
-          git clone --depth 1 https://github.com/Eklir67889/dvstore-media.git /tmp/media-repo
+        run: git clone --depth 1 https://github.com/Eklir67889/dvstore-media.git /tmp/media-repo
 
       - name: Copy photos
         run: |
           rm -rf media
           cp -r /tmp/media-repo/media media
-          cp /tmp/media-repo/media/map.json media/map.json 2>/dev/null || true
 
       - name: Commit
         run: |
@@ -35,6 +37,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Изменений нет"
           else
-            git commit -m "media: локальные копии рыночных фото (JPEG 800px)"
+            git commit -m "media: локальные копии рыночных фото (JPEG 800px) [skip ci]"
             git push origin feature/media-import
           fi
