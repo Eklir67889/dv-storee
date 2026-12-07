@@ -31,4 +31,3 @@ jobs:
           git config user.email spru-bot@users.noreply.github.com
           git add -A
           git diff --staged --quiet || git commit -m 'feat: sync D&V STORE site build from live Pages' && git pull --rebase origin feature/new-site && git push origin feature/new-site
-×]:}¶øíÆıñ¶{ßÛ~7ÑÖÛÓm8
