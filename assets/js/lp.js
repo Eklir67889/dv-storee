@@ -15,6 +15,17 @@
 
   var TG_ORDER = 'https://t.me/DV_STORE_ORDER';
 
+  /* Подпись памяти: "12/256 ГБ" -> "256 ГБ" (накопитель), ОЗУ отдельно. */
+  var MEM_LABEL = {};
+  Object.keys(DATA).forEach(function (id) {
+    (DATA[id].v || []).forEach(function (v) {
+      if (v.m && !MEM_LABEL[v.m]) {
+        MEM_LABEL[v.m] = (v.d || v.m) + (v.r ? ' · ' + v.r : '');
+      }
+    });
+  });
+  function memLabel(m) { return MEM_LABEL[m] || m; }
+
   /* ---------- утилиты ---------- */
   function q(sel, root) { return (root || document).querySelector(sel); }
   function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -101,7 +112,8 @@
     cards.forEach(function (c) { vals = vals.concat(memList(c)); });
     vals = uniq(vals);
     vals.sort(function (a, b) {
-      var na = parseInt(a, 10) || 0, nb = parseInt(b, 10) || 0;
+      var na = parseInt(String(a).split('/').pop(), 10) || 0;
+      var nb = parseInt(String(b).split('/').pop(), 10) || 0;
       if (na && nb) return na - nb;
       if (na) return -1;
       if (nb) return 1;
@@ -145,7 +157,7 @@
     if (!list.length) { memBox.innerHTML = ''; return; }
     memBox.innerHTML = list.map(function (m) {
       var n = cards.filter(function (c) { return memList(c).indexOf(m) !== -1 && matches(c, 'mem'); }).length;
-      return chipBtn(esc(m) + ' <span class="lp-chip__n">' + n + '</span>',
+      return chipBtn(esc(memLabel(m)) + ' <span class="lp-chip__n">' + n + '</span>',
         state.mem === m, ' data-lp-mem="' + esc(m) + '"');
     }).join('');
   }
@@ -328,7 +340,7 @@
     var mems = distinctMems(m);
     if (mMems) {
       mMems.innerHTML = mems.map(function (mm) {
-        return chipBtn(esc(mm), selMem === mm, ' data-lp-m="' + esc(mm) + '"');
+        return chipBtn(esc(memLabel(mm)), selMem === mm, ' data-lp-m="' + esc(mm) + '"');
       }).join('');
       if (mMemGroup) mMemGroup.hidden = mems.length === 0;
     }
@@ -374,7 +386,7 @@
     if (mTitle) mTitle.textContent = m.t || '';
     if (mSub) {
       var parts = [];
-      if (v.m) parts.push('Модель ' + v.m);
+      if (v.m) parts.push((v.d || v.m) + (v.r ? ' · ' + v.r : ''));
       if (v.c) parts.push('цвет: ' + v.c);
       mSub.textContent = parts.join(', ');
     }
@@ -387,7 +399,7 @@
         facts.push('Цена по рынку — итоговую цену и наличие подтверждает менеджер в салоне.');
         facts.push('Гарантия и комплектация уточняются в салоне.');
       } else {
-        facts.push('Цена D&amp;V STORE на позицию ' + (v.m ? v.m : '') + (v.c ? ', ' + v.c : '') + '.');
+        facts.push('Цена D&amp;V STORE на позицию ' + (v.m ? ((v.d || v.m) + (v.r ? ' ' + v.r : '')) : '') + (v.c ? ', ' + v.c : '') + '.');
         facts.push('Гарантия 12 месяцев на новую технику D&amp;V.');
       }
       facts.push('Доставка по Москве (в пределах МКАД) — 1 000 ₽.');
@@ -397,7 +409,7 @@
     }
     if (mOrder) {
       var txt = 'Здравствуйте! Хочу ' + (m.t || '') +
-        (v.m ? ' ' + v.m : '') + (v.c ? ' ' + v.c : '') +
+        (v.m ? ' ' + (v.d || v.m) + (v.r ? ' ' + v.r : '') : '') + (v.c ? ' ' + v.c : '') +
         (v.p ? ' (цена ' + money(v.p) + ')' : '');
       mOrder.href = tgLink(txt);
       mOrder.setAttribute('data-lp-order-text', txt);
