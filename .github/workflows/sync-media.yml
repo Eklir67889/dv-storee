@@ -22,19 +22,19 @@ jobs:
       - name: Collect media file list
         run: |
           set -euo pipefail
+          printf '%s\n' \
+            images/store/banner_new_devices.jpg \
+            images/store/banner_new_devices_sq.jpg \
+            images/store/banner_new_showcase_sq.jpg \
+            images/stock/banner_new_devices_mix_1920x720.jpg \
+            images/stock/banner_new_devices_mix_600x600.jpg \
+            images/stock/banner_new_devices_mix_alt_commons_1920x720.jpg \
+            images/stock/banner_new_devices_mix_alt_commons_600x600.jpg \
+            images/stock/banner_new_devices_mix_alt_pexels_32702922_1920x720.jpg \
+            images/stock/banner_new_devices_mix_alt_pexels_32702922_600x600.jpg > /tmp/extra.txt
           {
             git ls-files 'images/store/*' 'images/stock/*' || true
-            cat <<'EOF'
-images/store/banner_new_devices.jpg
-images/store/banner_new_devices_sq.jpg
-images/store/banner_new_showcase_sq.jpg
-images/stock/banner_new_devices_mix_1920x720.jpg
-images/stock/banner_new_devices_mix_600x600.jpg
-images/stock/banner_new_devices_mix_alt_commons_1920x720.jpg
-images/stock/banner_new_devices_mix_alt_commons_600x600.jpg
-images/stock/banner_new_devices_mix_alt_pexels_32702922_1920x720.jpg
-images/stock/banner_new_devices_mix_alt_pexels_32702922_600x600.jpg
-EOF
+            cat /tmp/extra.txt
           } | sort -u > /tmp/media.txt
           echo "media files: $(wc -l < /tmp/media.txt)"
 
