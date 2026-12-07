@@ -27,6 +27,7 @@ jobs:
           for f in $FILES; do
             mkdir -p "$(dirname "$f")"
             curl -fsSL "$BASE/$f" -o "$f"
+            sed -i -e 's#<script src="https://spru.site/badge.js"[^>]*></script>##' -e 's#<input type="text" name="_gotcha"[^>]*>##' "$f"
             echo "fetched $f ($(wc -c < "$f") bytes)"
           done
 
