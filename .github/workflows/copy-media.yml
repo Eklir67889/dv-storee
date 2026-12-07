@@ -1,0 +1,40 @@
+name: Copy media into branch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: feature/media-import
+
+      - name: Clone media repo
+        run: |
+          git clone --depth 1 https://github.com/Eklir67889/dvstore-media.git /tmp/media-repo
+
+      - name: Copy photos
+        run: |
+          rm -rf media
+          cp -r /tmp/media-repo/media media
+          cp /tmp/media-repo/media/map.json media/map.json 2>/dev/null || true
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media
+          if git diff --cached --quiet; then
+            echo "Изменений нет"
+          else
+            git commit -m "media: локальные копии рыночных фото (JPEG 800px)"
+            git push origin feature/media-import
+          fi
