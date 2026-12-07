@@ -1,4 +1,4 @@
-name: Import D&V site build
+name: Import D&V site build (live Pages)
 
 on:
   push:
@@ -19,18 +19,25 @@ jobs:
           ref: feature/new-site
           fetch-depth: 1
 
-      - name: Download site archive
+      - name: Download changed pages from live Pages build
         run: |
-          curl -fsSL "https://api.spru.io/files/C1YU7b_MJFRtQcXepfGeng/dvstore-site-src.tar.gz" -o /tmp/site.tar.gz
-          mkdir -p /tmp/site
-          tar -xzf /tmp/site.tar.gz -C /tmp/site
+          set -euo pipefail
+          BASE=https://dv-store.spru.site
+          FILES="index.html uslugi.html akcii.html catalog/smartfony.html catalog/planshety.html catalog/aksessuary.html catalog/bu.html assets/js/catalog.js assets/js/products.js docs/privacy.html docs/consent.html docs/terms.html"
+          for f in $FILES; do
+            mkdir -p "$(dirname "$f")"
+            curl -fsSL "$BASE/$f" -o "$f"
+            echo "fetched $f ($(wc -c < "$f") bytes)"
+          done
 
-      - name: Apply and commit
+      - name: Commit
         run: |
-          cp -a /tmp/site/. .
-          rm -rf dvstore-site
           git config user.name "spru-bot"
           git config user.email "spru-bot@users.noreply.github.com"
           git add -A
-          git diff --staged --quiet && echo "no changes" || git commit -m "feat: update D&V STORE site build (homepage redesign)"
-          git push origin feature/new-site
+          if git diff --staged --quiet; then
+            echo "no changes"
+          else
+            git commit -m "feat: update D&V STORE site build (catalog of new devices, used-device showcase without prices)"
+            git push origin feature/new-site
+          fi
