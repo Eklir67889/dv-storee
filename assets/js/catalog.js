@@ -102,12 +102,18 @@
 
   function loadInitial() {
     var data = window.DV_CATALOG_DATA;
+    /* дополнительные фото каталога (свободные лицензии) — поверх снимка прайса */
+    var extra = window.DV_CATALOG_PHOTOS || {};
     if (data && data.items && data.items.length) {
-      PRODUCTS = adoptItems(data.items, data.photos || window.DV_PHOTOS || {});
+      var photos = {};
+      var base = data.photos || window.DV_PHOTOS || {};
+      for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) photos[k] = base[k];
+      for (var e in extra) if (Object.prototype.hasOwnProperty.call(extra, e)) photos[e] = extra[e];
+      PRODUCTS = adoptItems(data.items, photos);
       window.DV_PHOTOS = PHOTOS;
       return;
     }
-    PRODUCTS = adoptItems(window.DV_PRODUCTS || [], {});
+    PRODUCTS = adoptItems(window.DV_PRODUCTS || [], extra);
   }
 
   /* ---------------------------------------------------------- фильтры */
