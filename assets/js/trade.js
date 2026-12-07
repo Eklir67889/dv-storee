@@ -1,5 +1,4 @@
 const tradePrices = {
-
     iphone17promax:{
         name:"iPhone 17 Pro Max",
         memories:{
@@ -9,7 +8,6 @@ const tradePrices = {
             "2048":{good:[141000,153000],low:[141000,153000]},
         }
     },
-
     iphone17pro:{
         name:"iPhone 17 Pro",
         memories:{
@@ -18,7 +16,6 @@ const tradePrices = {
             "1024":{good:[111800,119100],low:[102300,117000]},
         }
     },
-
     iphone17:{
         name:"iPhone 17",
         memories:{
@@ -26,7 +23,6 @@ const tradePrices = {
             "512":{good:[70000,74300],low:[70000,70000]},
         }
     },
-
     iphone16promax:{
         name:"iPhone 16 Pro Max",
         memories:{
@@ -35,7 +31,6 @@ const tradePrices = {
             "1024":{good:[80000,96000],low:[80000,85000]},
         }
     },
-
     iphone16pro:{
         name:"iPhone 16 Pro",
         memories:{
@@ -45,7 +40,6 @@ const tradePrices = {
             "1024":{good:[73800,78300],low:[73000,75000]},
         }
     },
-
     iphone16plus:{
         name:"iPhone 16 Plus",
         memories:{
@@ -54,7 +48,6 @@ const tradePrices = {
             "128":{good:[52900,55900],low:[52900,52900]},
         }
     },
-
     iphone16:{
         name:"iPhone 16",
         memories:{
@@ -63,16 +56,14 @@ const tradePrices = {
             "512":{good:[52900,55900],low:[52900,52900]},
         }
     },
-
     iphone15promax:{
         name:"iPhone 15 Pro Max",
         memories:{
             "256":{good:[56000,61000],low:[56000,58000]},
             "512":{good:[64000,64000],low:[64000,64000]},
-            "1024":{good:[64300,68100],low:[63800,65000]},
+            "1024":{good:[64300,68100],low:[63800,63800]},
         }
     },
-
     iphone15pro:{
         name:"iPhone 15 Pro",
         memories:{
@@ -82,7 +73,6 @@ const tradePrices = {
             "1024":{good:[61400,65100],low:[58900,61000]},
         }
     },
-
     iphone15plus:{
         name:"iPhone 15 Plus",
         memories:{
@@ -91,7 +81,6 @@ const tradePrices = {
             "512":{good:[50000,52800],low:[50000,50000]},
         }
     },
-
     iphone15:{
         name:"iPhone 15",
         memories:{
@@ -100,7 +89,6 @@ const tradePrices = {
             "512":{good:[50000,52800],low:[50000,50000]},
         }
     },
-
     iphone14promax:{
         name:"iPhone 14 Pro Max",
         memories:{
@@ -110,7 +98,6 @@ const tradePrices = {
             "1024":{good:[47900,50900],low:[47900,47900]},
         }
     },
-
     iphone14pro:{
         name:"iPhone 14 Pro",
         memories:{
@@ -120,7 +107,6 @@ const tradePrices = {
             "1024":{good:[45100,47800],low:[45100,45100]},
         }
     },
-
     iphone14plus:{
         name:"iPhone 14 Plus",
         memories:{
@@ -129,7 +115,6 @@ const tradePrices = {
             "512":{good:[36500,38600],low:[36500,36500]},
         }
     },
-
     iphone14:{
         name:"iPhone 14",
         memories:{
@@ -138,7 +123,6 @@ const tradePrices = {
             "512":{good:[34600,36600],low:[34100,34100]},
         }
     },
-
     iphone13promax:{
         name:"iPhone 13 Pro Max",
         memories:{
@@ -148,7 +132,6 @@ const tradePrices = {
             "1024":{good:[44000,44000],low:[44000,44000]},
         }
     },
-
     iphone13pro:{
         name:"iPhone 13 Pro",
         memories:{
@@ -158,7 +141,6 @@ const tradePrices = {
             "1024":{good:[39400,41700],low:[39400,39400]},
         }
     },
-
     iphone13:{
         name:"iPhone 13",
         memories:{
@@ -167,7 +149,6 @@ const tradePrices = {
             "512":{good:[34000,34000],low:[34000,34000]},
         }
     },
-
     iphone13mini:{
         name:"iPhone 13 mini",
         memories:{
@@ -175,7 +156,6 @@ const tradePrices = {
             "256":{good:[28000,28000],low:[28000,28000]},
         }
     },
-
     iphone12promax:{
         name:"iPhone 12 Pro Max",
         memories:{
@@ -184,7 +164,6 @@ const tradePrices = {
             "512":{good:[26100,27400],low:[26100,26100]},
         }
     },
-
     iphone12pro:{
         name:"iPhone 12 Pro",
         memories:{
@@ -193,7 +172,6 @@ const tradePrices = {
             "512":{good:[25100,26400],low:[25100,25100]},
         }
     },
-
     iphone12:{
         name:"iPhone 12",
         memories:{
@@ -202,7 +180,6 @@ const tradePrices = {
             "256":{good:[23200,24400],low:[23200,23200]},
         }
     },
-
     iphone12mini:{
         name:"iPhone 12 mini",
         memories:{
@@ -211,7 +188,6 @@ const tradePrices = {
             "256":{good:[30000,30000],low:[30000,30000]},
         }
     },
-
     iphone11promax:{
         name:"iPhone 11 Pro Max",
         memories:{
@@ -220,7 +196,6 @@ const tradePrices = {
             "512":{good:[19000,19000],low:[19000,19000]},
         }
     },
-
     iphone11pro:{
         name:"iPhone 11 Pro",
         memories:{
@@ -229,7 +204,6 @@ const tradePrices = {
             "512":{good:[19000,19000],low:[19000,19000]},
         }
     },
-
     iphone11:{
         name:"iPhone 11",
         memories:{
@@ -239,8 +213,8 @@ const tradePrices = {
             "512":{good:[10000,10000],low:[10000,10000]},
         }
     },
-
 };
+
 
 /* =========================================================
    РАСЧЁТ: логика калькулятора (источник прайса — таблица tradePrices выше)
