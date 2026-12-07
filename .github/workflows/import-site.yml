@@ -21,13 +21,14 @@ jobs:
 
       - name: Download site archive
         run: |
-          curl -fsSL "https://api.spru.io/files/NS56Y9ziMhUY6kvzE6zTBQ/dvstore-site-src.tar.gz" -o /tmp/site.tar.gz
+          curl -fsSL "https://api.spru.io/files/C1YU7b_MJFRtQcXepfGeng/dvstore-site-src.tar.gz" -o /tmp/site.tar.gz
           mkdir -p /tmp/site
           tar -xzf /tmp/site.tar.gz -C /tmp/site
 
       - name: Apply and commit
         run: |
           cp -a /tmp/site/. .
+          rm -rf dvstore-site
           git config user.name "spru-bot"
           git config user.email "spru-bot@users.noreply.github.com"
           git add -A
