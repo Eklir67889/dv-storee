@@ -1,9 +1,6 @@
 name: Sync D&V store/stock media from live Pages
 
 on:
-  push:
-    branches:
-      - feature/new-site
   workflow_dispatch:
 
 permissions:
@@ -64,5 +61,6 @@ jobs:
             echo "no changes"
           else
             git commit -m "chore: sync store and stock media from live Pages"
+            git pull --rebase origin feature/new-site
             git push origin feature/new-site
           fi
