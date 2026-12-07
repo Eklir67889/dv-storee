@@ -26,7 +26,7 @@ jobs:
           for f in $FILES; do
             mkdir -p $(dirname $f)
             curl -fsSL $BASE/$f -o $f
-            sed -i -e 's#<script src=[^>]*badge.js[^>]*></script>##' -e 's#<input type=.text. name=._gotcha.[^>]*>##' $f
+            sed -i -e 's#4script src=[^>]*badge.js[^>]*></script>##' -e 's#<input type=.text. name=._gotcha.[^>]*>##' $f
             echo fetched $f
           done
       - name: Collect catalog page list at runtime
@@ -69,7 +69,7 @@ jobs:
           while read -r f; do
             [ -z $f ] && continue
             mkdir -p $(dirname $f)
-            if ! curl -fsSL $BASE/$f -o $f; then
+            if ! curl -fsSL "BASE/$f -o $f; then
               echo keeping repo copy $f
               git checkout -- $f 2>/dev/null || rm -f $f
               continue
@@ -99,33 +99,14 @@ jobs:
       - name: Collect catalog and product image lists from live data files
         run: |
           set -euo pipefail
-          python3 - <<'PY' > /tmp/catalog_images.txt
-          import json, re, io
-          files = set()
-          with io.open('assets/data/catalog_photos_manifest.json', encoding='utf-8') as fh:
-              for entry in json.load(fh):
-                  for key in ('file', 'file_sq'):
-                   value = entry.get(key)
-                      if value:
-                          files.add(value)
-          with io.open('assets/js/catalog_photos.js', encoding='utf-8') as fh:
-              files |= set(re.findall(r'images/catalog/[A-Za-z0-9_]+[.]jpg', fh.read()))
-          with io.open('assets/data/photos.json', encoding='utf-8') as fh:
-              for value in json.load(fh).values():
-                  if value.startswith('images/catalog/'):
-                      files.add(value)
-          for value in sorted(files):
-              print(value)
-          PY
-          python3 - <<'PY' > /tmp/product_images.txt
-          import json, io
-          with io.open('assets/data/photos.json', encoding='utf-8') as fh:
-              data = json.load(fh)
-          for value in sorted(set(v for v in data.values() if v.startswith('images/products/'))):
-              print(value)
-          PY
+          grep -oE '"images/catalog/[^"]+"' assets/data/catalog_photos_manifest.json | tr -d '"' > /tmp/catalog_images.txt || true
+          grep -oE 'images/catalog/[A-Za-z0-9_.-]+[.]jpg' assets/js/catalog_photos.js >> /tmp/catalog_images.txt || true
+          grep -oE '"images/catalog/[^"]+"' assets/data/photos.json | tr -d '"' >> /tmp/catalog_images.txt || true
+          grep -ohE 'images/catalog/[A-Za-z0-9_.-]+[.]jpg' index.html uslugi.html akcai.html catalog/*.html >> /tmp/catalog_images.txt || true
+          sort -u -o /tmp/catalog_images.txt /tmp/catalog_images.txt
+          grep -oE '"images/products/[^"]+"' assets/data/photos.json | tr -d '"' > /tmp/product_images.txt || true
           ls -1 images/products 2>/dev/null | sed 's#^#images/products/#' >> /tmp/product_images.txt || true
-          grep -ohE 'images/products/[A-Za-z0-9_]+[.](jpg|jpeg|png|webp)' index.html uslugi.html akcii.html catalog/*.html 2>/dev/null | sort -u >> /tmp/product_images.txt || true
+          grep -ohE 'images/products/[A-Za-z0-9_.-]+[.](jpg|jpeg|png|webp)' index.html uslugi.html akcai.html catalog/*.html >> /tmp/product_images.txt || true
           sort -u -o /tmp/product_images.txt /tmp/product_images.txt
           echo catalog images: $(wc -l < /tmp/catalog_images.txt)
           echo product images: $(wc -l < /tmp/product_images.txt)
@@ -136,7 +117,7 @@ jobs:
           while read -r f; do
             [ -z $f ] && continue
             mkdir -p $(dirname $f)
-            curl -fsSL $BASE/$f -o $f
+            curl -fsSL "BASE/$f -o $f
             sz=$(wc -c < $f)
             if [ $sz -lt 1000 ]; then echo too small $f $sz; exit 1; fi
             echo fetched $f $sz
