@@ -74,8 +74,8 @@
     return (rawItems || []).map(function (p) {
       var source = p.price_source || p.source || "own";
       var photo = p.photo || PHOTOS[p.key] || PHOTOS[p.base_key] || "";
-      /* рыночные позиции: только своя картинка или заглушка бренда — чужие фото не показываем */
-      if (!photo && source !== "own") photo = brandPlaceholder(p.brand);
+      /* нет своего фото — показываем фирменную заглушку бренда, чужие фото не подставляем */
+      if (!photo) photo = brandPlaceholder(p.brand);
       if (!photo) photo = PLACEHOLDER;
       photo = rootPath(photo);
       return {
