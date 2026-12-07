@@ -34,6 +34,7 @@
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/anim.css">
 
 </head>
 <body>
@@ -133,6 +134,22 @@
       <select id="brand" aria-label="Фильтр по бренду"><option value="">Все бренды</option></select>
     </div>
     <div class="brandbar" id="brandbar"></div>
+    <div class="marquee" aria-label="Бренды в наличии">
+      <div class="marquee__track">
+      <div class="marquee__row">
+        <span class="marquee__item">Apple</span>
+        <span class="marquee__item">Samsung</span>
+        <span class="marquee__item">Xiaomi</span>
+        <span class="marquee__item">Honor</span>
+        <span class="marquee__item">Huawei</span>
+        <span class="marquee__item">Google</span>
+        <span class="marquee__item">OnePlus</span>
+        <span class="marquee__item">Nothing</span>
+        <span class="marquee__item">realme</span>
+        <span class="marquee__item">Sony</span>
+      </div>
+      </div>
+    </div>
     <div class="catalog__toolbar">
       <p class="lead" id="catalogCount" style="margin:0"></p>
       <button class="btn btn--ghost btn--sm" type="button" id="priceRefresh">Обновить цены</button>
@@ -217,6 +234,8 @@
 
 <script src="assets/js/site.js"></script>
 <script src="assets/js/assistant.js" defer></script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/anim.js"></script>
 <script src="assets/js/products.js"></script>
 <script src="assets/js/catalog_data.js"></script>
 <script src="assets/js/catalog.js"></script>

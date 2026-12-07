@@ -21,6 +21,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/categories.css">
+<link rel="stylesheet" href="assets/css/anim.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -120,8 +121,13 @@
 <main>
 <!-- 1. Хиро -->
 <section class="hero">
-  <div class="hero__bg"><img src="images/store/interior_main.jpg" alt="Салон D&V STORE: витрины вдоль стен и светящаяся надпись «РАСФРОМКА»"></div>
+  <div class="hero__bg">
+    <div class="hero__slide is-active"><img src="images/store/interior_main.jpg" alt="Салон D&V STORE: витрины вдоль стен и светящаяся надпись «РАСФРОМКА»"></div>
+    <div class="hero__slide"><img src="images/store/showcase_apple_1.jpg" alt="Витрина с новыми iPhone разных цветов и ценниками в салоне D&V STORE"></div>
+    <div class="hero__slide"><img src="images/store/counter_zone.jpg" alt="Зона стойки с логотипом D&V STORE и неоновой подсветкой"></div>
+  </div>
   <div class="hero__grad"></div>
+  <div class="hero__dots" role="tablist" aria-label="Фотографии салона"></div>
   <div class="wrap hero__in">
     <div class="eyebrow">Выкуп техники · Коньково, Москва</div>
     <h1>Выкуп iPhone за <span class="gold">15 минут</span> — уже у нас</h1>
@@ -165,8 +171,8 @@
       </div>
     </div>
     <div class="split__media split__media--2">
-      <img src="images/store/shop_sign_sq.jpg" alt="Логотип D&V STORE (Android + Apple) золотом на стене салона">
-      <img src="images/store/counter_zone_sq.jpg" alt="Зона стойки с логотипом D&V STORE и неоновой подсветкой">
+      <img src="images/store/shop_sign_sq.jpg" alt="Логотип D&V STORE (Android + Apple) золотом на стене салона" data-parallax="0.06">
+      <img src="images/store/counter_zone_sq.jpg" alt="Зона стойки с логотипом D&V STORE и неоновой подсветкой" data-parallax="0.09">
     </div>
   </div>
 </section>
@@ -190,6 +196,22 @@
       <figure class="gal__i"><img src="images/store/lounge_zone_sq.jpg" alt="Зона отдыха в салоне D&V STORE: чёрный диван и неоновые светильники"><figcaption class="gal__cap"><b>Зона отдыха</b><span>Диван и неоновые светильники</span></figcaption></figure>
       <figure class="gal__i"><img src="images/store/facade_entrance_sq.jpg" alt="Вход в салон D&V STORE в торговом центре с вывеской «РЕМОНТ · ПОКУПКА И ПРОДАЖА ТЕЛЕФОНОВ · АКСЕССУАРЫ»"><figcaption class="gal__cap"><b>Вход в салон</b><span>Вывеска и витрины в ТЦ</span></figcaption></figure>
     </div>
+    <div class="marquee" aria-label="Бренды в наличии">
+      <div class="marquee__track">
+      <div class="marquee__row">
+        <span class="marquee__item">Apple</span>
+        <span class="marquee__item">Samsung</span>
+        <span class="marquee__item">Xiaomi</span>
+        <span class="marquee__item">Honor</span>
+        <span class="marquee__item">Huawei</span>
+        <span class="marquee__item">Google</span>
+        <span class="marquee__item">OnePlus</span>
+        <span class="marquee__item">Nothing</span>
+        <span class="marquee__item">realme</span>
+        <span class="marquee__item">Sony</span>
+      </div>
+      </div>
+    </div>
     <div class="gal--wide">
       <figure class="gal__i gal__i--banner"><img src="images/store/banner_interior.jpg" alt="Салон D&amp;V STORE целиком: витрины вдоль стен и светящаяся надпись «РАСФРОМКА»"><figcaption class="gal__cap"><b>Салон целиком</b><span>Витрины, стойка, светящаяся вывеска «РАСФРОМКА»</span></figcaption></figure>
       <figure class="gal__i gal__i--banner"><img src="images/store/banner_catalog_new.jpg" alt="Витрина с новыми iPhone в салоне D&amp;V STORE с ценниками"><figcaption class="gal__cap"><b>Новые iPhone с ценниками</b><span>Витрина новой техники в салоне</span></figcaption></figure>
@@ -201,7 +223,7 @@
 <!-- 3. Ремонт (фоновое фото — иллюстрация) -->
 <section id="remont">
   <div class="ph">
-    <div class="ph__bg"><img src="images/stock/repair_screwdriver_1920x720.jpg" alt="Иллюстрация: отвёртка и разобранный смартфон на ремонтном столе"></div>
+    <div class="ph__bg"><img src="images/stock/repair_screwdriver_1920x720.jpg" data-parallax="0.12" alt="Иллюстрация: отвёртка и разобранный смартфон на ремонтном столе"></div>
     <div class="ph__shade"></div>
     <div class="wrap ph__in">
       <div class="eyebrow">Сервисный центр</div>
@@ -274,8 +296,8 @@
       </div>
     </div>
     <div class="split__media split__media--2">
-      <img src="images/store/counter_zone_sq.jpg" alt="Зона стойки с логотипом D&V STORE и неоновой подсветкой">
-      <img src="images/store/showcase_iphone_box_sq.jpg" alt="Коробка iPhone 14 Pro с распакованным смартфоном на витрине">
+      <img src="images/store/counter_zone_sq.jpg" alt="Зона стойки с логотипом D&V STORE и неоновой подсветкой" data-parallax="0.07">
+      <img src="images/store/showcase_iphone_box_sq.jpg" alt="Коробка iPhone 14 Pro с распакованным смартфоном на витрине" data-parallax="0.1">
     </div>
   </div>
 </section>
@@ -363,7 +385,7 @@
 <!-- Как проходит выкуп (фоновое фото — иллюстрация) -->
 <section id="howbuyout">
   <div class="ph">
-    <div class="ph__bg"><img src="images/stock/buyout_disassembly_1920x720.jpg" alt="Иллюстрация: разобранный смартфон и запчасти на ремонтном коврике"></div>
+    <div class="ph__bg"><img src="images/stock/buyout_disassembly_1920x720.jpg" data-parallax="0.12" alt="Иллюстрация: разобранный смартфон и запчасти на ремонтном коврике"></div>
     <div class="ph__shade"></div>
     <div class="wrap ph__in">
       <div class="eyebrow">Выкуп техники</div>
@@ -387,7 +409,7 @@
 <!-- Сделка за 15 минут (фоновое фото — иллюстрация) -->
 <section id="deal15">
   <div class="ph">
-    <div class="ph__bg"><img src="images/stock/deal_payment_contactless_1920x720.jpg" alt="Иллюстрация: оплата смартфоном бесконтактной картой у кассы магазина"></div>
+    <div class="ph__bg"><img src="images/stock/deal_payment_contactless_1920x720.jpg" data-parallax="0.12" alt="Иллюстрация: оплата смартфоном бесконтактной картой у кассы магазина"></div>
     <div class="ph__shade"></div>
     <div class="wrap ph__in">
       <div class="eyebrow">Сделка в салоне</div>
@@ -554,11 +576,17 @@
   <div class="wrap">
     <div class="eyebrow">Репутация</div>
     <h2>Нам доверяют самое ценное</h2>
-    <div class="reviews" style="margin-top:24px">
-      <div class="review"><b>5.0</b><span>рейтинг на Яндекс Картах</span><a href="https://yandex.ru/maps/org/dv_store/179122901606" rel="nofollow noopener">Открыть карточку организации</a></div>
-      <div class="review"><b>103</b><span>отзыва на Яндекс Картах</span><a href="https://yandex.ru/maps/org/dv_store/179122901606" rel="nofollow noopener">Читать отзывы</a></div>
-      <div class="review"><b>176+</b><span>отзывов на Avito</span><a href="https://www.avito.ru/moscow/predlozheniya_uslug/-elektronika_1-10_boris_pavel_2486568" rel="nofollow noopener">Профиль на Avito</a></div>
-      <div class="review"><b>500+</b><span>выкупленных устройств</span><span>салон в Коньково</span></div>
+    <div class="carousel" style="margin-top:24px">
+      <div class="carousel__track reviews" data-carousel>
+      <div class="carousel__item review"><b data-count="5" data-suffix=".0">5.0</b><span>рейтинг на Яндекс Картах</span><a href="https://yandex.ru/maps/org/dv_store/179122901606" rel="nofollow noopener">Открыть карточку организации</a></div>
+      <div class="carousel__item review"><b data-count="103">103</b><span>отзыва на Яндекс Картах</span><a href="https://yandex.ru/maps/org/dv_store/179122901606" rel="nofollow noopener">Читать отзывы</a></div>
+      <div class="carousel__item review"><b data-count="176" data-suffix="+">176+</b><span>отзывов на Avito</span><a href="https://www.avito.ru/moscow/predlozheniya_uslug/-elektronika_1-10_boris_pavel_2486568" rel="nofollow noopener">Профиль на Avito</a></div>
+      <div class="carousel__item review"><b data-count="500" data-suffix="+">500+</b><span>выкупленных устройств</span><span>салон в Коньково</span></div>
+      </div>
+      <div class="carousel__nav" data-carousel-nav>
+        <button type="button" data-carousel-prev aria-label="Назад">←</button>
+        <button type="button" data-carousel-next aria-label="Вперёд">→</button>
+      </div>
     </div>
     <p class="lead" style="margin-top:22px">Мы не публикуем выдуманные отзывы: все мнения клиентов — в карточке
     организации на <a class="gold" href="https://yandex.ru/maps/org/dv_store/179122901606" rel="nofollow noopener">Яндекс Картах</a> и в профиле на Avito.</p>
@@ -667,6 +695,8 @@
 </div>
 
 <script src="assets/js/site.js"></script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/anim.js"></script>
 <script src="assets/js/products.js"></script>
 <script src="assets/js/catalog_data.js"></script>
 <script src="assets/js/catalog.js"></script>
