@@ -30,7 +30,7 @@
     smartfony: "Смартфоны",
     planshety: "Планшеты",
     aksessuary: "Аксессуары",
-    bu: "Б/У техника"
+    bu: "Б/у витрина в салоне"
   };
 
   var PRODUCTS = [];
@@ -72,6 +72,10 @@
   function adoptItems(rawItems, photos) {
     if (photos) PHOTOS = photos;
     return (rawItems || []).map(function (p) {
+      /* б/у витрина живёт в салоне: цены по запросу, в каталог не выводим */
+      var cat0 = p.category || p.cat || "";
+      var cond0 = String(p.condition || "");
+      if (cat0 === "bu" || /б\s*\/\s*у|б\/у|used/i.test(cond0)) return null;
       var source = p.price_source || p.source || "own";
       var photo = p.photo || PHOTOS[p.key] || PHOTOS[p.base_key] || "";
       /* рыночные позиции: только своя картинка или заглушка бренда — чужие фото не показываем */
@@ -93,7 +97,7 @@
         hasPhoto: !!(p.photo || PHOTOS[p.key] || PHOTOS[p.base_key]),
         raw: [p.brand, p.model, p.memory_label, p.color].join(" ")
       };
-    });
+    }).filter(Boolean);
   }
 
   function loadInitial() {
