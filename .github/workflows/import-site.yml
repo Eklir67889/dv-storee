@@ -22,8 +22,8 @@ jobs:
       - name: Download text pages/assets from live Pages build
         run: |
           set -euo pipefail
-          BASE=https://dv-store.spru.site
-          FILES="index.html uslugi.html akcii.html catalog/smartfony.html catalog/planshety.html catalog/aksessuary.html catalog/bu.html assets/css/style.css assets/css/categories.css assets/js/catalog.js assets/js/catalog_data.js assets/js/products.js assets/js/site.js assets/js/trade.js assets/css/anim.css assets/js/motion.js assets/js/anim.js assets/js/assistant.js docs/privacy.html docs/consent.html docs/terms.html"
+          BASE=https://dv-store.ru
+          FILES="index.html uslugi.html akcii.html catalog/smartfony.html catalog/planshety.html catalog/aksessuary.html catalog/bu.html assets/css/style.css assets/css/categories.css assets/js/catalog.js assets/js/catalog_data.js assets/js/products.js assets/js/site.js assets/js/trade.js assets/css/anim.css assets/js/motion.js assets/js/anim.js assets/js/assistant.js assets/js/catalog_photos.js assets/data/photos.json assets/data/catalog_photos_manifest.json assets/data/prices.json docs/privacy.html docs/consent.html docs/terms.html"
           for f in $FILES; do
             mkdir -p "$(dirname "$f")"
             curl -fsSL "$BASE/$f" -o "$f"
@@ -34,8 +34,8 @@ jobs:
       - name: Download images from live Pages build
         run: |
           set -euo pipefail
-          BASE=https://dv-store.spru.site
-          IMAGES="images/store/01_vitrina_iphone.jpg images/store/02_vitrina_iphone_frontalno.jpg images/store/03_logo_stena.jpg images/store/04_interier_stoyka_logo.jpg images/store/05_interier_zona_otdyha.jpg images/store/06_korobki_iphone.jpg images/store/07_vitrina_raznye_modeli.jpg images/store/08_aksessuary.jpg images/store/09_planshety.jpg images/store/10_remont_neon.jpg images/store/banner_buyout.jpg images/store/banner_catalog_new.jpg images/store/banner_interior.jpg images/store/banner_repair.jpg images/store/banner_used_showcase.jpg images/store/counter_logo.jpg images/store/counter_logo_sq.jpg images/store/counter_zone.jpg images/store/counter_zone_sq.jpg images/store/facade_entrance.jpg images/store/facade_entrance_sq.jpg images/store/interior_main.jpg images/store/interior_main_sq.jpg images/store/interior_showcase_wall.jpg images/store/interior_showcase_wall_sq.jpg images/store/lounge_tv.jpg images/store/lounge_tv_sq.jpg images/store/lounge_zone.jpg images/store/lounge_zone_sq.jpg images/store/repair_pricelist.jpg images/store/repair_pricelist_sq.jpg images/store/repair_sign_neon.jpg images/store/repair_sign_neon_sq.jpg images/store/repair_zone.jpg images/store/repair_zone_sq.jpg images/store/shop_sign.jpg images/store/shop_sign_sq.jpg images/store/shop_sign_wall.jpg images/store/shop_sign_wall_sq.jpg images/store/showcase_accessories.jpg images/store/showcase_accessories_2.jpg images/store/showcase_accessories_2_sq.jpg images/store/showcase_accessories_sq.jpg images/store/showcase_android_1.jpg images/store/showcase_android_1_sq.jpg images/store/showcase_apple_1.jpg images/store/showcase_apple_1_sq.jpg images/store/showcase_apple_2.jpg images/store/showcase_apple_2_sq.jpg images/store/showcase_apple_3.jpg images/store/showcase_apple_3_sq.jpg images/store/showcase_apple_boxes.jpg images/store/showcase_apple_boxes_sq.jpg images/store/showcase_ipad.jpg images/store/showcase_ipad_sq.jpg images/store/showcase_iphone_box.jpg images/store/showcase_iphone_box_sq.jpg images/store/showcase_mixed.jpg images/store/showcase_mixed_sq.jpg images/store/showcase_tablets.jpg images/store/showcase_tablets_sq.jpg images/store/showcase_vitrina.jpg images/store/showcase_vitrina_sq.jpg images/stock/buyout_disassembly_1920x720.jpg images/stock/deal_payment_contactless_1920x720.jpg images/stock/repair_screwdriver_1920x720.jpg"
+          BASE=https://dv-store.ru
+          IMAGES="images/store/01_vitrina_iphone.jpg images/store/02_vitrina_iphone_frontalno.jpg images/store/03_logo_stena.jpg images/store/04_interier_stoyka_logo.jpg images/store/05_interier_zona_otdyha.jpg images/store/06_korobki_iphone.jpg images/store/07_vitrina_raznye_modeli.jpg images/store/08_aksessuary.jpg images/store/09_planshety.jpg images/store/10_remont_neon.jpg images/store/banner_buyout.jpg images/store/banner_catalog_new.jpg images/store/banner_interior.jpg images/store/banner_new_showcase.jpg images/store/banner_repair.jpg images/store/banner_used_showcase.jpg images/store/counter_logo.jpg images/store/counter_logo_sq.jpg images/store/counter_zone.jpg images/store/counter_zone_sq.jpg images/store/facade_entrance.jpg images/store/facade_entrance_sq.jpg images/store/interior_main.jpg images/store/interior_main_sq.jpg images/store/interior_showcase_wall.jpg images/store/interior_showcase_wall_sq.jpg images/store/lounge_tv.jpg images/store/lounge_tv_sq.jpg images/store/lounge_zone.jpg images/store/lounge_zone_sq.jpg images/store/repair_pricelist.jpg images/store/repair_pricelist_sq.jpg images/store/repair_sign_neon.jpg images/store/repair_sign_neon_sq.jpg images/store/repair_zone.jpg images/store/repair_zone_sq.jpg images/store/shop_sign.jpg images/store/shop_sign_sq.jpg images/store/shop_sign_wall.jpg images/store/shop_sign_wall_sq.jpg images/store/showcase_accessories.jpg images/store/showcase_accessories_2.jpg images/store/showcase_accessories_2_sq.jpg images/store/showcase_accessories_sq.jpg images/store/showcase_android_1.jpg images/store/showcase_android_1_sq.jpg images/store/showcase_apple_1.jpg images/store/showcase_apple_1_sq.jpg images/store/showcase_apple_2.jpg images/store/showcase_apple_2_sq.jpg images/store/showcase_apple_3.jpg images/store/showcase_apple_3_sq.jpg images/store/showcase_apple_boxes.jpg images/store/showcase_apple_boxes_sq.jpg images/store/showcase_ipad.jpg images/store/showcase_ipad_sq.jpg images/store/showcase_iphone_box.jpg images/store/showcase_iphone_box_sq.jpg images/store/showcase_mixed.jpg images/store/showcase_mixed_sq.jpg images/store/showcase_tablets.jpg images/store/showcase_tablets_sq.jpg images/store/showcase_vitrina.jpg images/store/showcase_vitrina_sq.jpg images/stock/buyout_disassembly_1920x720.jpg images/stock/deal_payment_contactless_1920x720.jpg images/stock/repair_screwdriver_1920x720.jpg images/stock/banner_new_devices_1920x720.jpg"
           for f in $IMAGES; do
             mkdir -p "$(dirname "$f")"
             curl -fsSL "$BASE/$f" -o "$f"
@@ -43,6 +43,72 @@ jobs:
             if [ "$sz" -lt 100 ]; then echo "too small: $f ($sz)"; exit 1; fi
             echo "fetched $f ($sz bytes)"
           done
+
+      - name: Collect catalog and product image lists from live data files
+        run: |
+          set -euo pipefail
+          # Каталог: список картинок берём из манифеста и карты фото, скачанных выше.
+          python3 - <<'PY' > /tmp/catalog_images.txt
+          import json, re, io
+          files = set()
+          with io.open('assets/data/catalog_photos_manifest.json', encoding='utf-8') as fh:
+              for entry in json.load(fh):
+                  for key in ('file', 'file_sq'):
+                      value = entry.get(key)
+                      if value:
+                          files.add(value)
+          with io.open('assets/js/catalog_photos.js', encoding='utf-8') as fh:
+              files |= set(re.findall(r'images/catalog/[A-Za-z0-9_]+\.jpg', fh.read()))
+          with io.open('assets/data/photos.json', encoding='utf-8') as fh:
+              for value in json.load(fh).values():
+                  if value.startswith('images/catalog/'):
+                      files.add(value)
+          for value in sorted(files):
+              print(value)
+          PY
+          # Продукты: все фото, на которые ссылается photos.json.
+          python3 - <<'PY' > /tmp/product_images.txt
+          import json, io
+          with io.open('assets/data/photos.json', encoding='utf-8') as fh:
+              data = json.load(fh)
+          for value in sorted(set(v for v in data.values() if v.startswith('images/products/'))):
+              print(value)
+          PY
+          # Уже существующие в репозитории фото продуктов (на live они пережаты) — тоже обновляем.
+          ls -1 images/products 2>/dev/null | sed 's#^#images/products/#' >> /tmp/product_images.txt || true
+          sort -u -o /tmp/product_images.txt /tmp/product_images.txt
+          echo "catalog images: $(wc -l < /tmp/catalog_images.txt)"
+          echo "product images: $(wc -l < /tmp/product_images.txt)"
+
+      - name: Download catalog photos from live Pages build
+        run: |
+          set -euo pipefail
+          BASE=https://dv-store.ru
+          while read -r f; do
+            [ -z "$f" ] && continue
+            mkdir -p "$(dirname "$f")"
+            curl -fsSL "$BASE/$f" -o "$f"
+            sz=$(wc -c < "$f")
+            if [ "$sz" -lt 1000 ]; then echo "too small: $f ($sz)"; exit 1; fi
+            echo "fetched $f ($sz bytes)"
+          done < /tmp/catalog_images.txt
+
+      - name: Download product photos from live Pages build
+        run: |
+          set -euo pipefail
+          BASE=https://dv-store.ru
+          while read -r f; do
+            [ -z "$f" ] && continue
+            mkdir -p "$(dirname "$f")"
+            if ! curl -fsSL "$BASE/$f" -o "$f"; then
+              echo "not available on live, keeping repo copy: $f"
+              git checkout -- "$f" 2>/dev/null || rm -f "$f"
+              continue
+            fi
+            sz=$(wc -c < "$f")
+            if [ "$sz" -lt 1000 ]; then echo "too small: $f ($sz)"; exit 1; fi
+            echo "fetched $f ($sz bytes)"
+          done < /tmp/product_images.txt
 
       - name: Commit
         run: |
@@ -52,6 +118,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "no changes"
           else
-            git commit -m "feat: sync D&V STORE site build from live Pages (animations: anim.css, motion.js, anim.js)"
+            git commit -m "feat: sync D&V STORE site build from live Pages (catalog photos, new banners, recompressed images)"
             git push origin feature/new-site
           fi
