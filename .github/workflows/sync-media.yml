@@ -45,7 +45,7 @@ EOF
           while read -r f; do
             [ -z "$f" ] && continue
             mkdir -p "$(dirname "$f")"
-            if ! curl -fsSL "$BASE/$$f" -o "$f"; then
+            if ! curl -fsSL "$BASE/$f" -o "$f"; then
               echo "not available on live, keeping repo copy: $f"
               git checkout -- "$f" 2>/dev/null || rm -f "$f"
               continue
