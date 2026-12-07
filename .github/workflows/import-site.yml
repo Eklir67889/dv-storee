@@ -1,1 +1,171 @@
-PLACEHOLDER
+name: Import D&V site build (live Pages)
+
+on:
+  push:
+    branches:
+      - feature/new-site
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: feature/new-site
+          fetch-depth: 1
+      - name: Download text pages and assets from live Pages build
+        run: |
+          set -euo pipefail
+          BASE=https://dv-store.ru
+          FILES='index.html uslugi.html akcii.html docs/privacy.html docs/consent.html docs/terms.html assets/css/style.css assets/css/categories.css assets/css/anim.css assets/css/lp.css assets/css/nobadge.css assets/js/catalog.js assets/js/catalog_data.js assets/js/products.js assets/js/site.js assets/js/trade.js assets/js/motion.js assets/js/anim.js assets/js/assistant.js assets/js/lead.js assets/js/lp.js assets/js/catalog_photos.js assets/data/photos.json assets/data/catalog_photos_manifest.json assets/data/prices.json CREDITS-photos.md images/stock/banner_new_devices_mix_credits.md'
+          for f in $FILES; do
+            mkdir -p $(dirname $f)
+            curl -fsSL $BASE/$f -o $f
+            sed -i -e 's#<script src=[^>]*badge.js[^>]*></script>##' -e 's#<input type=.text. name=._gotcha.[^>]*>##' $f
+            echo fetched $f
+          done
+      - name: Collect catalog page list at runtime
+        run: |
+          set -euo pipefail
+          git ls-files 'catalog/*.html' > /tmp/pages.txt
+          grep -ohE 'catalog/[A-Za-z0-9_.-]+[.]html' index.html uslugi.html akcii.html docs/*.html >> /tmp/pages.txt || true
+          sort -u -o /tmp/pages.txt /tmp/pages.txt
+          echo catalog pages: $(wc -l < /tmp/pages.txt)
+      - name: Download catalog pages from live Pages build
+        run: |
+          set -euo pipefail
+          BASE=https://dv-store.ru
+          while read -r f; do
+            [ -z $f ] && continue
+            mkdir -p $(dirname $f)
+            if ! curl -fsSL $BASE/$f -o $f; then
+              echo keeping repo copy $f
+              git checkout -- $f 2>/dev/null || rm -f $f
+              continue
+            fi
+            sed -i -e 's#<script src=[^>]*badge.js[^>]*></script>##' -e 's#<input type=.text. name=._gotcha.[^>]*>##' $f
+            echo fetched $f
+          done < /tmp/pages.txt
+      - name: Collect asset and image lists at runtime
+        run: |
+          set -euo pipefail
+          git ls-files 'assets/css/*' 'assets/js/*' 'assets/data/*' '*.md' > /tmp/assets.txt
+          grep -ohE 'assets/(css|js|data)/[A-Za-z0-9_.-]+' index.html uslugi.html akcii.html docs/*.html catalog/*.html >> /tmp/assets.txt || true
+          sort -u -o /tmp/assets.txt /tmp/assets.txt
+          git ls-files 'images/store/*' 'images/stock/*' 'images/tiles/*' > /tmp/images.txt
+          grep -ohE 'images/(store|stock|tiles)/[A-Za-z0-9_.-]+[.](jpg|jpeg|png|webp)' index.html uslugi.html akcii.html docs/*.html catalog/*.html assets/css/*.css assets/js/*.js assets/data/*.json >> /tmp/images.txt || true
+          sort -u -o /tmp/images.txt /tmp/images.txt
+          echo assets: $(wc -l < /tmp/assets.txt)
+          echo images: $(wc -l < /tmp/images.txt)
+      - name: Download assets from live Pages build
+        run: |
+          set -euo pipefail
+          BASE=https://dv-store.ru
+          while read -r f; do
+            [ -z $f ] && continue
+            mkdir -p $(dirname $f)
+            if ! curl -fsSL $BASE/$f -o $f; then
+              echo keeping repo copy $f
+              git checkout -- $f 2>/dev/null || rm -f $f
+              continue
+            fi
+            echo fetched $f
+          done < /tmp/assets.txt
+      - name: Download store, stock and tiles images from live Pages build
+        run: |
+          set -euo pipefail
+          BASE=https://dv-store.ru
+          while read -r f; do
+            [ -z $f ] && continue
+            mkdir -p $(dirname $f)
+            if ! curl -fsSL $BASE/$f -o $f; then
+              echo keeping repo copy $f
+              git checkout -- $f 2>/dev/null || rm -f $f
+              continue
+            fi
+            sz=$(wc -c < $f)
+            if [ $sz -lt 100 ]; then
+              echo too small $f $sz
+              git checkout -- $f 2>/dev/null || rm -f $f
+              continue
+            fi
+            echo fetched $f $sz
+          done < /tmp/images.txt
+      - name: Collect catalog and product image lists from live data files
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > /tmp/catalog_images.txt
+          import json, re, io
+          files = set()
+          with io.open('assets/data/catalog_photos_manifest.json', encoding='utf-8') as fh:
+              for entry in json.load(fh):
+                  for key in ('file', 'file_sq'):
+                   value = entry.get(key)
+                      if value:
+                          files.add(value)
+          with io.open('assets/js/catalog_photos.js', encoding='utf-8') as fh:
+              files |= set(re.findall(r'images/catalog/[A-Za-z0-9_]+[.]jpg', fh.read()))
+          with io.open('assets/data/photos.json', encoding='utf-8') as fh:
+              for value in json.load(fh).values():
+                  if value.startswith('images/catalog/'):
+                      files.add(value)
+          for value in sorted(files):
+              print(value)
+          PY
+          python3 - <<'PY' > /tmp/product_images.txt
+          import json, io
+          with io.open('assets/data/photos.json', encoding='utf-8') as fh:
+              data = json.load(fh)
+          for value in sorted(set(v for v in data.values() if v.startswith('images/products/'))):
+              print(value)
+          PY
+          ls -1 images/products 2>/dev/null | sed 's#^#images/products/#' >> /tmp/product_images.txt || true
+          grep -ohE 'images/products/[A-Za-z0-9_]+[.](jpg|jpeg|png|webp)' index.html uslugi.html akcii.html catalog/*.html 2>/dev/null | sort -u >> /tmp/product_images.txt || true
+          sort -u -o /tmp/product_images.txt /tmp/product_images.txt
+          echo catalog images: $(wc -l < /tmp/catalog_images.txt)
+          echo product images: $(wc -l < /tmp/product_images.txt)
+      - name: Download catalog photos from live Pages build
+        run: |
+          set -euo pipefail
+          BASE=https://dv-store.ru
+          while read -r f; do
+            [ -z $f ] && continue
+            mkdir -p $(dirname $f)
+            curl -fsSL $BASE/$f -o $f
+            sz=$(wc -c < $f)
+            if [ $sz -lt 1000 ]; then echo too small $f $sz; exit 1; fi
+            echo fetched $f $sz
+          done < /tmp/catalog_images.txt
+      - name: Download product photos from live Pages build
+        run: |
+          set -euo pipefail
+          BASE=https://dv-store.ru
+          while read -r f; do
+            [ -z $f ] && continue
+            mkdir -p $(dirname $f)
+            if ! curl -fsSL $BASE/$f -o $f; then
+              echo keeping repo copy $f
+              git checkout -- $f 2>/dev/null || rm -f $f
+              continue
+            fi
+            sz=$(wc -c < $f)
+            if [ $sz -lt 1000 ]; then echo too small $f $sz; exit 1; fi
+            echo fetched $f $sz
+          done < /tmp/product_images.txt
+      - name: Commit
+        run: |
+          git config user.name spru-bot
+          git config user.email spru-bot@users.noreply.github.com
+          git add -A
+          if git diff --staged --quiet; then
+            echo no changes
+          else
+            git commit -m 'feat: sync D&V STORE site build from live Pages (tiles, gallery photos, lp variants)'
+            git pull --rebase origin feature/new-site
+            git push origin feature/new-site
+          fi
