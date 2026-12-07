@@ -17,7 +17,7 @@
     { t: "Сколько длится сделка?", m: "Сколько длится сделка?" }
   ];
 
-  var state = { open: false, session: "", name: "", phone: "", pending: 0 };
+  var state = { open: false, session: "", name: "", phone: "", pending: 0, pendingFile: null };
 
   /* ---------- разметка ---------- */
   var root = document.createElement("div");
@@ -173,6 +173,16 @@
   function send(text) {
     text = (text || "").trim();
     if (!text) return;
+    /* если ждём контакт — принимаем его и досылаем фото */
+    if (state.pendingFile) {
+      var pf = state.pendingFile;
+      state.phone = text;
+      state.pendingFile = null;
+      addMsg(text, "me");
+      input.value = "";
+      uploadPhoto(pf);
+      return;
+    }
     addMsg(text, "me");
     input.value = "";
     var t = addTyping();
@@ -218,14 +228,8 @@
   });
 
   /* ---------- фото ---------- */
-  file.addEventListener("change", function () {
-    var f = file.files && file.files[0];
+  function uploadPhoto(f) {
     if (!f) return;
-    if (f.size > 10 * 1024 * 1024) {
-      addMsg("Файл больше 10 МБ — пришлите фото поменьше.", "bot");
-      file.value = "";
-      return;
-    }
     addMsg("Отправляю фото на оценку…", "me");
     var t = addTyping();
     var fd = new FormData();
@@ -250,6 +254,30 @@
         addActions([{ label: "Написать в Telegram", url: TG_ORDER }]);
         file.value = "";
       });
+  }
+
+  file.addEventListener("change", function () {
+    var f = file.files && file.files[0];
+    if (!f) return;
+    if (f.size > 10 * 1024 * 1024) {
+      addMsg("Файл больше 10 МБ — пришлите фото поменьше.", "bot");
+      file.value = "";
+      return;
+    }
+    if (!state.phone) {
+      /* читаем файл сразу, пока он валиден, и храним копию */
+      var fr = new FileReader();
+      fr.onload = function () {
+        state.pendingFile = new File([fr.result], f.name || "photo.jpg", { type: f.type || "image/jpeg" });
+      };
+      fr.onerror = function () { state.pendingFile = f; };
+      fr.readAsArrayBuffer(f);
+      addMsg("Фото готово. Напишите, пожалуйста, телефон или Telegram для связи — " +
+        "например +7 999 123-45-67 или @nick. После этого отправлю фото менеджеру.", "bot");
+      input.focus();
+      return;
+    }
+    uploadPhoto(f);
   });
 
   /* ---------- старт ---------- */
