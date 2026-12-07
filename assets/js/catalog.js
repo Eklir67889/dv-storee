@@ -74,8 +74,9 @@
     return (rawItems || []).map(function (p) {
       var source = p.price_source || p.source || "own";
       var photo = p.photo || PHOTOS[p.key] || PHOTOS[p.base_key] || "";
-      /* нет своего фото — показываем фирменную заглушку бренда, чужие фото не подставляем */
-      if (!photo) photo = brandPlaceholder(p.brand);
+      /* рыночные позиции: только своя картинка или заглушка бренда — чужие фото не показываем */
+      if (!photo && source !== "own") photo = brandPlaceholder(p.brand);
+      /* свои позиции без фото — тёмная фирменная заглушка в стиле сайта */
       if (!photo) photo = PLACEHOLDER;
       photo = rootPath(photo);
       return {
@@ -89,6 +90,7 @@
         cat: p.category || p.cat || "smartfony",
         source: source,
         photo: photo,
+        hasPhoto: !!(p.photo || PHOTOS[p.key] || PHOTOS[p.base_key]),
         raw: [p.brand, p.model, p.memory_label, p.color].join(" ")
       };
     });
@@ -174,14 +176,16 @@
     containers.forEach(function (box) {
       var cat = box.getAttribute("data-catalog");
       var limit = parseInt(box.getAttribute("data-limit") || "0", 10);
-      var list = PRODUCTS.filter(function (p) {
+      var needPhoto = box.getAttribute("data-require-photo") === "1";
+      var all = PRODUCTS.filter(function (p) {
         return (!cat || cat === "all" || p.cat === cat) && match(p, f);
       });
+      var list = needPhoto ? all.filter(function (p) { return p.hasPhoto; }) : all;
       var shown = limit ? list.slice(0, limit) : list;
       var counter = box.getAttribute("data-counter-target")
         ? document.getElementById(box.getAttribute("data-counter-target")) : null;
       if (counter) {
-        counter.textContent = list.length + " " + plural(list.length, "товар", "товара", "товаров");
+        counter.textContent = all.length + " " + plural(all.length, "товар", "товара", "товаров");
       }
       if (!shown.length) {
         box.innerHTML = '<p class="lead">По вашему запросу ничего не нашлось. Позвоните нам — подберём нужное: +7 (993) 361-78-29.</p>';

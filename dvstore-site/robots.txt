@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://dv-store.ru/sitemap.xml
