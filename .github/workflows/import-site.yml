@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           BASE=https://dv-store.spru.site
-          FILES="index.html uslugi.html akcii.html catalog/smartfony.html catalog/planshety.html catalog/aksessuary.html catalog/bu.html assets/js/catalog.js assets/js/products.js docs/privacy.html docs/consent.html docs/terms.html"
+          FILES="index.html uslugi.html akcii.html catalog/smartfony.html catalog/planshety.html catalog/aksessuary.html catalog/bu.html assets/js/catalog.js assets/js/products.js assets/js/assistant.js assets/css/style.css docs/privacy.html docs/consent.html docs/terms.html"
           for f in $FILES; do
             mkdir -p "$(dirname "$f")"
             curl -fsSL "$BASE/$f" -o "$f"
@@ -39,6 +39,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "no changes"
           else
-            git commit -m "feat: update D&V STORE site build (catalog of new devices, used-device showcase without prices)"
+            git commit -m "feat: update D&V STORE site build (catalog, used-device showcase, AI assistant widget)"
             git push origin feature/new-site
           fi
