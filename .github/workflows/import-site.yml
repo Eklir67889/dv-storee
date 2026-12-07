@@ -26,7 +26,7 @@ jobs:
           for f in $FILES; do
             mkdir -p $(dirname $f)
             curl -fsSL $BASE/$f -o $f
-            sed -i -e 's#4script src=[^>]*badge.js[^>]*></script>##' -e 's#<input type=.text. name=._gotcha.[^>]*>##' $f
+            sed -i -e 's#<script src=[^>]*badge.js[^>]*></script>##' -e 's#<input type=.text. name=._gotcha.[^>]*>##' $f
             echo fetched $f
           done
       - name: Collect catalog page list at runtime
@@ -108,8 +108,8 @@ jobs:
           ls -1 images/products 2>/dev/null | sed 's#^#images/products/#' >> /tmp/product_images.txt || true
           grep -ohE 'images/products/[A-Za-z0-9_.-]+[.](jpg|jpeg|png|webp)' index.html uslugi.html akcai.html catalog/*.html >> /tmp/product_images.txt || true
           sort -u -o /tmp/product_images.txt /tmp/product_images.txt
-          echo catalog images: $(wc -l < /tmp/catalog_images.txt)
-          echo product images: $(wc -l < /tmp/product_images.txt)
+          echo catalog images: $(wc -m < /tmp/catalog_images.txt)
+          echo product images: $(wc -m < /tmp/product_images.txt)
       - name: Download catalog photos from live Pages build
         run: |
           set -euo pipefail
