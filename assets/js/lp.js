@@ -3,10 +3,10 @@
 (function () {
   'use strict';
 
+  /* Каталог (фильтры) может отсутствовать — тогда работает только модалка. */
   var catalog = document.querySelector('[data-lp-catalog]');
-  if (!catalog) return;
-
-  var grid = catalog.querySelector('[data-lp-grid]');
+  var grid = catalog ? catalog.querySelector('[data-lp-grid]')
+                     : document.querySelector('[data-lp-grid]');
   if (!grid) return;
 
   var dataEl = document.getElementById('lp-variants');
@@ -328,9 +328,14 @@
     return out;
   }
   function distinctColors(m) {
+    /* Цвета модели: из всех известных записей этой модели (в т.ч. других
+       объёмов памяти). Пусто — цвета уточняются в салоне. */
     var out = [], seen = {};
+    (m.cs || []).forEach(function (c) {
+      if (c && c.c && !seen[c.c]) { seen[c.c] = 1; out.push(c); }
+    });
     m.v.forEach(function (v) {
-      if (v.c && !seen[v.c]) { seen[v.c] = 1; out.push(v); }
+      if (v.c && !seen[v.c]) { seen[v.c] = 1; out.push({ c: v.c, ch: v.ch }); }
     });
     return out;
   }
@@ -343,59 +348,95 @@
         return chipBtn(esc(memLabel(mm)), selMem === mm, ' data-lp-m="' + esc(mm) + '"');
       }).join('');
       if (mMemGroup) mMemGroup.hidden = mems.length === 0;
+      if (m.bu && !mems.length && mMemGroup) mMemGroup.hidden = true;
     }
     var cols = distinctColors(m);
     if (mColors) {
-      mColors.innerHTML = cols.map(function (v) {
-        return '<button type="button" class="lp-color' + (selColor === v.c ? ' is-active' : '') +
-          '" data-lp-c="' + esc(v.c) + '"><span class="lp-color__dot" style="background:' +
-          esc(v.ch || '#8d8d93') + '"></span><span class="lp-color__name">' + esc(v.c) + '</span></button>';
-      }).join('');
-      if (mColorGroup) mColorGroup.hidden = cols.length === 0;
+      if (!cols.length) {
+        /* Цветов в наших данных нет — честно показываем это, выбор памяти
+           и кнопка заказа продолжают работать. */
+        mColors.innerHTML = '<span class="lp-color lp-color--unknown">Цвет уточняется в салоне</span>';
+      } else {
+        mColors.innerHTML = cols.map(function (v) {
+          return '<button type="button" class="lp-color' + (selColor === v.c ? ' is-active' : '') +
+            '" data-lp-c="' + esc(v.c) + '"><span class="lp-color__dot" style="background:' +
+            esc(v.ch || '#8d8d93') + '"></span><span class="lp-color__name">' + esc(v.c) + '</span></button>';
+        }).join('');
+      }
+      if (mColorGroup) mColorGroup.hidden = false;
     }
   }
 
+  /* Выбор пользователя (память, цвет) не меняем молча: он остаётся в чипах.
+     Возвращаем вариант для показа и признак точного совпадения. */
   function pickVariant(m) {
-    var byBoth = null, byMem = null;
+    var byBoth = null, byMem = null, byColor = null;
     m.v.forEach(function (v) {
       if (selMem && v.m === selMem) {
         if (!byMem) byMem = v;
         if (selColor && v.c === selColor && !byBoth) byBoth = v;
       }
+      if (selColor && v.c === selColor && !byColor) byColor = v;
     });
-    if (byBoth) return byBoth;
-    if (byMem) {
-      selColor = byMem.c || selColor;
-      return byMem;
-    }
-    var first = m.v[0];
+    if (byBoth) return { v: byBoth, exact: true };
+    if (byMem) return { v: byMem, exact: false };
+    if (byColor) return { v: byColor, exact: false };
+    var first = m.v[0] || { m: '', c: '' };
     selMem = first.m || selMem;
     selColor = first.c || selColor;
-    return first;
+    return { v: first, exact: false };
+  }
+
+  /* Точная ли пара (память, цвет) есть в наших данных. */
+  function exactPair(m) {
+    if (!selMem || !selColor) return false;
+    return m.v.some(function (v) { return v.m === selMem && v.c === selColor; });
   }
 
   function renderModal() {
     var m = current;
     if (!m) return;
-    var v = pickVariant(m);
+    var picked = pickVariant(m);
+    var v = picked.v;
     if (mImg) {
       mImg.src = v.i || '../images/placeholder.svg';
       mImg.alt = m.t || '';
     }
     if (mBrand) mBrand.textContent = m.b || '';
     if (mTitle) mTitle.textContent = m.t || '';
+    var noColor = !distinctColors(m).length;
     if (mSub) {
       var parts = [];
-      if (v.m) parts.push((v.d || v.m) + (v.r ? ' · ' + v.r : ''));
-      if (v.c) parts.push('цвет: ' + v.c);
+      var memTxt = selMem ? memLabel(selMem) : (v.d || v.m || '');
+      if (memTxt) parts.push(memTxt + (selMem ? '' : (v.r ? ' · ' + v.r : '')));
+      if (noColor) parts.push('цвет уточняется в салоне');
+      else if (selColor) parts.push('цвет: ' + selColor);
+      else if (v.c) parts.push('цвет: ' + v.c);
       mSub.textContent = parts.join(', ');
     }
-    if (mPrice) mPrice.textContent = v.p ? money(v.p) : 'Цена по запросу';
+    if (mPrice) {
+      if (m.bu) {
+        mPrice.textContent = 'Цена по запросу';
+      } else if (!picked.exact && selColor && !noColor) {
+        mPrice.textContent = 'Цена уточняется в салоне';
+      } else {
+        mPrice.textContent = v.p ? money(v.p) : 'Цена по запросу';
+      }
+    }
     var market = m.mkt === true;
     if (mBadge) mBadge.hidden = !market;
     if (mFacts) {
       var facts = [];
-      if (market) {
+      if (noColor) {
+        facts.push('Цвет уточняется в салоне, наличие — у менеджера.');
+      }
+      if (!m.bu && !picked.exact && selColor && !noColor) {
+        facts.push('Точную цену этой позиции (память, цвет) подтверждает менеджер в салоне.');
+      }
+      if (m.bu) {
+        facts.push('Б/у техника: цена, комплект и состояние — по запросу, подтверждает менеджер в салоне.');
+        facts.push('Гарантия на б/у технику — 6 месяцев, работаем по договору.');
+      } else if (market) {
         facts.push('Цена по рынку — итоговую цену и наличие подтверждает менеджер в салоне.');
         facts.push('Гарантия и комплектация уточняются в салоне.');
       } else {
@@ -409,8 +450,9 @@
     }
     if (mOrder) {
       var txt = 'Здравствуйте! Хочу ' + (m.t || '') +
-        (v.m ? ' ' + (v.d || v.m) + (v.r ? ' ' + v.r : '') : '') + (v.c ? ' ' + v.c : '') +
-        (v.p ? ' (цена ' + money(v.p) + ')' : '');
+        (memTxt ? ' ' + memTxt + (selMem ? '' : (v.r ? ' ' + v.r : '')) : '') +
+        (selColor ? ' ' + selColor : (v.c ? ' ' + v.c : '')) +
+        (picked.exact && v.p ? ' (цена ' + money(v.p) + ')' : '');
       mOrder.href = tgLink(txt);
       mOrder.setAttribute('data-lp-order-text', txt);
     }
@@ -478,5 +520,10 @@
     if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
 
-  apply();
+  /* На страницах без фильтров (главная, б/у) показываем все карточки. */
+  if (catalog) {
+    apply();
+  } else {
+    cards.forEach(function (c) { c.hidden = false; });
+  }
 })();

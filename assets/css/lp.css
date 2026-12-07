@@ -351,6 +351,7 @@
   color:var(--gold);
 }
 .lp-modal__group{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.lp-modal__group[hidden]{display:none}
 .lp-modal__group .lp-chips{flex:0 0 auto;width:100%}
 .lp-modal__label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .lp-colors{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:0 0 auto}
@@ -367,6 +368,12 @@
   padding:6px 12px 6px 8px;
   border-radius:999px;
   cursor:pointer;
+}
+.lp-color--unknown{
+  cursor:default;
+  color:var(--muted);
+  font-style:italic;
+  border-style:dashed;
 }
 .lp-color:hover{border-color:var(--gold)}
 .lp-color.is-active{border-color:var(--gold);background:rgba(212,175,55,.12);color:var(--gold);font-weight:600}

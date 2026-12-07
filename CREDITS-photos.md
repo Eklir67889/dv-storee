@@ -52,3 +52,29 @@
 | Poco F8 Pro | images/catalog/xiaomi_poco_f8_pro.jpg | https://commons.wikimedia.org/wiki/File:POCO_F8_Pro_back.jpg | Maksdroider | CC BY-SA 4.0 |
 | Redmi 17 | images/catalog/xiaomi_redmi_17.jpg | https://commons.wikimedia.org/wiki/File:REDMI_17_back.jpg | Maksdroider | CC BY 4.0 |
 | Redmi Pad 2 Pro Wi-Fi | images/catalog/xiaomi_redmi_pad_2_pro.jpg | https://commons.wikimedia.org/wiki/File:Redmi_Pad_2_Pro_rear_(July_10,_2026).jpg | 茅野ふたば | CC BY-SA 4.0 |
+
+## Плитки разделов каталога на главной странице (images/tiles/)
+
+Плитки собраны в 1200×900 JPEG из следующих источников.
+
+### Собственные фото товаров D&V STORE
+
+| Плитка | Файл | Источник | Лицензия |
+|---|---|---|---|
+| Смартфоны | images/tiles/tile_smartfony.jpg | Собственное фото салона: Apple iPhone 18 Pro Max (images/products/photo_12.jpg) | Собственное фото D&V STORE |
+| Планшеты | images/tiles/tile_planshety.jpg | Собственное фото салона: Samsung Galaxy Tab S10 FE+ 5G (images/products/photo_170.jpg) | Собственное фото D&V STORE |
+| Часы, наушники и камеры | images/tiles/tile_chasy.jpg | Собственное фото салона: Samsung Galaxy Watch Ultra (images/products/photo_156.jpg) | Собственное фото D&V STORE |
+| Игровые приставки | images/tiles/tile_konsoli.jpg | Собственное фото салона: Sony PlayStation 5 Pro Digital Edition (images/products/photo_110.jpg) | Собственное фото D&V STORE |
+| Все модели | images/tiles/tile_vse-modeli.jpg | Коллаж из собственных фото: iPhone 18 Pro Max, Galaxy Tab S10 FE+, Galaxy Watch Ultra, PS5 Pro | Собственное фото D&V STORE |
+| Б/у витрина | images/tiles/tile_bu.jpg | Коллаж из собственных фото б/у товаров: Samsung Galaxy Z Flip6 (images/products/photo_155.jpg), Samsung Galaxy Watch Active (images/products/photo_168.jpg) | Собственное фото D&V STORE |
+
+### Свободно лицензированные фото (Pexels) — иллюстрации разделов
+
+| Плитка | Файл | Источник | Автор | Лицензия |
+|---|---|---|---|---|
+| Ноутбуки и компьютеры | images/tiles/tile_noutbuki.jpg | https://www.pexels.com/photo/laptop-on-white-background-3184463/ | fauxels | Pexels License |
+| Аксессуары | images/tiles/tile_aksessuary.jpg | https://www.pexels.com/photo/top-view-of-cables-and-chargers-on-table-5208826/ | kaboompics (karola-g) | Pexels License |
+| Товары для дома | images/tiles/tile_dom.jpg | https://www.pexels.com/photo/overhead-of-white-robot-vacuum-7641526/ | MART PRODUCTION | Pexels License |
+| Красота и здоровье | images/tiles/tile_krasota.jpg | https://www.pexels.com/photo/top-view-of-a-set-of-hairdressers-tools-on-white-surface-8468134/ | Nataliya Vaitkevich | Pexels License |
+
+Pexels License: https://www.pexels.com/license/ — бесплатное использование, в том числе коммерческое, атрибуция не обязательна.
