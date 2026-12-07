@@ -21,7 +21,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/categories.css">
+<link rel="stylesheet" href="assets/css/lp.css">
 <link rel="stylesheet" href="assets/css/anim.css">
+<link rel="stylesheet" href="assets/css/nobadge.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,7 +94,21 @@
     </a>
     <nav class="nav">
       <a href="index.html#tradein">Выкуп</a>
-      <a href="catalog/smartfony.html">Каталог</a>
+      <div class="nav__item nav__item--drop">
+        <button class="nav__drop" type="button" aria-haspopup="true" aria-expanded="false">Каталог <span class="nav__caret">▾</span></button>
+        <div class="nav__menu" role="menu">
+      <a class="nav__menu-item" href="catalog/smartfony.html"><span>Смартфоны</span><em>55 моделей</em></a>
+      <a class="nav__menu-item" href="catalog/planshety.html"><span>Планшеты</span><em>9 моделей</em></a>
+      <a class="nav__menu-item" href="catalog/chasy-naushniki-kamery.html"><span>Часы, наушники и камеры</span><em>358 моделей</em></a>
+      <a class="nav__menu-item" href="catalog/igrovye-pristavki.html"><span>Игровые приставки</span><em>15 моделей</em></a>
+      <a class="nav__menu-item" href="catalog/noutbuki-kompyutery.html"><span>Ноутбуки и компьютеры</span><em>49 моделей</em></a>
+      <a class="nav__menu-item" href="catalog/aksessuary.html"><span>Аксессуары</span><em>183 модели</em></a>
+      <a class="nav__menu-item" href="catalog/tovary-dlya-doma.html"><span>Товары для дома</span><em>100 моделей</em></a>
+      <a class="nav__menu-item" href="catalog/krasota-i-zdorove.html"><span>Красота и здоровье</span><em>38 моделей</em></a>
+      <a class="nav__menu-item" href="catalog/vse-modeli.html"><span>Все модели</span><em>807 моделей</em></a>
+      <a class="nav__menu-item nav__menu-item--bu" href="catalog/bu.html"><span>Б/у витрина</span><em>по запросу</em></a>
+        </div>
+      </div>
       <a href="uslugi.html">Услуги</a>
       <a href="akcii.html">Акции</a>
       <a href="index.html#contacts">Контакты</a>
@@ -106,10 +122,16 @@
   <div class="mobile-nav">
     <a href="index.html#tradein">Выкуп техники</a>
     <a href="index.html#about">О магазине</a>
-    <a href="catalog/smartfony.html">Каталог: смартфоны</a>
-    <a href="catalog/planshety.html">Каталог: планшеты</a>
-    <a href="catalog/aksessuary.html">Каталог: аксессуары</a>
-    <a href="catalog/bu.html">Б/у витрина в салоне</a>
+    <a href="catalog/smartfony.html">Каталог: Смартфоны (55 моделей)</a>
+    <a href="catalog/planshety.html">Каталог: Планшеты (9 моделей)</a>
+    <a href="catalog/chasy-naushniki-kamery.html">Каталог: Часы, наушники и камеры (358 моделей)</a>
+    <a href="catalog/igrovye-pristavki.html">Каталог: Игровые приставки (15 моделей)</a>
+    <a href="catalog/noutbuki-kompyutery.html">Каталог: Ноутбуки и компьютеры (49 моделей)</a>
+    <a href="catalog/aksessuary.html">Каталог: Аксессуары (183 модели)</a>
+    <a href="catalog/tovary-dlya-doma.html">Каталог: Товары для дома (100 моделей)</a>
+    <a href="catalog/krasota-i-zdorove.html">Каталог: Красота и здоровье (38 моделей)</a>
+    <a href="catalog/vse-modeli.html">Каталог: Все модели (807 моделей)</a>
+    <a href="catalog/bu.html">Каталог: Б/у витрина (по запросу)</a>
     <a href="uslugi.html">Услуги</a>
     <a href="akcii.html">Акции</a>
     <a href="index.html#reviews">Отзывы</a>
@@ -247,15 +269,15 @@
     <h2>Новые устройства с ценами и б/у витрина в салоне</h2>
     <div class="grid grid--2" style="margin-top:24px">
       <div class="banner">
-        <img src="images/stock/banner_new_devices_1920x720.jpg" alt="Новые смартфоны в наличии: фото, характеристики и цена — в каталоге D&V STORE">
+        <img src="images/stock/banner_new_devices_mix_1920x720.jpg" alt="Новые смартфоны, планшеты и ноутбуки: фото, характеристики и цены — в каталоге">
         <div class="banner__body">
           <h3>Новые устройства — цены в каталоге</h3>
-          <p>Смартфоны, планшеты и аксессуары, которые есть в наличии: фото, характеристики и цена — в каталоге.
+          <p>Смартфоны, планшеты, часы и игровые приставки, которые есть в наличии: фото, характеристики и цена — в каталоге.
           На новую технику — гарантия 12 месяцев.</p>
           <div class="cta-row">
-            <a class="btn btn--gold btn--sm" href="catalog/smartfony.html">Каталог смартфонов</a>
+            <a class="btn btn--gold btn--sm" href="catalog/smartfony.html">Смартфоны</a>
             <a class="btn btn--ghost btn--sm" href="catalog/planshety.html">Планшеты</a>
-            <a class="btn btn--ghost btn--sm" href="catalog/aksessuary.html">Аксессуары</a>
+            <a class="btn btn--ghost btn--sm" href="catalog/vse-modeli.html">Все модели</a>
           </div>
         </div>
       </div>
@@ -307,44 +329,110 @@
   <div class="wrap">
     <div class="eyebrow">Каталог</div>
     <h2>Категории каталога</h2>
-    <p class="lead">Все новые устройства — в наличии в салоне, с фото и ценами. Выберите категорию.</p>
+    <p class="lead">Новые устройства с фото и ценами — выберите категорию. Точное наличие уточняйте в Telegram.</p>
     <div class="cat-grid">
       <a class="cat-card2" href="catalog/smartfony.html">
         <div class="cat-card2__media">
-          <img loading="eager" src="images/store/showcase_apple_1_sq.jpg" alt="Витрина с новыми iPhone разных цветов и ценниками" loading="lazy">
+          <img src="images/store/showcase_apple_1_sq.jpg" alt="Смартфоны в наличии в салоне D&amp;V STORE" loading="lazy">
           <span class="cat-card2__arrow" aria-hidden="true">→</span>
         </div>
         <div class="cat-card2__body">
           <h3 class="cat-card2__title">Смартфоны</h3>
-          <p class="cat-card2__meta">165 моделей</p>
+          <p class="cat-card2__meta">55 моделей · 174 позиции</p>
           <p class="cat-card2__price">от 11 550 ₽</p>
         </div>
       </a>
       <a class="cat-card2" href="catalog/planshety.html">
         <div class="cat-card2__media">
-          <img loading="eager" src="images/store/showcase_tablets_sq.jpg" alt="Планшеты и коробки на витрине салона D&amp;V STORE" loading="lazy">
+          <img src="images/store/showcase_tablets_sq.jpg" alt="Планшеты в наличии в салоне D&amp;V STORE" loading="lazy">
           <span class="cat-card2__arrow" aria-hidden="true">→</span>
         </div>
         <div class="cat-card2__body">
           <h3 class="cat-card2__title">Планшеты</h3>
-          <p class="cat-card2__meta">21 модель</p>
+          <p class="cat-card2__meta">9 моделей · 21 позиция</p>
           <p class="cat-card2__price">от 12 550 ₽</p>
+        </div>
+      </a>
+      <a class="cat-card2" href="catalog/chasy-naushniki-kamery.html">
+        <div class="cat-card2__media">
+          <img src="images/store/showcase_accessories_sq.jpg" alt="Часы, наушники и камеры в наличии в салоне D&amp;V STORE" loading="lazy">
+          <span class="cat-card2__arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="cat-card2__body">
+          <h3 class="cat-card2__title">Часы, наушники и камеры</h3>
+          <p class="cat-card2__meta">358 моделей · 456 позиций</p>
+          <p class="cat-card2__price">от 1 690 ₽ · есть и по рынку</p>
+        </div>
+      </a>
+      <a class="cat-card2" href="catalog/igrovye-pristavki.html">
+        <div class="cat-card2__media">
+          <img src="images/store/showcase_mixed_sq.jpg" alt="Игровые приставки в наличии в салоне D&amp;V STORE" loading="lazy">
+          <span class="cat-card2__arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="cat-card2__body">
+          <h3 class="cat-card2__title">Игровые приставки</h3>
+          <p class="cat-card2__meta">15 моделей · 19 позиций</p>
+          <p class="cat-card2__price">от 152 950 ₽ · есть и по рынку</p>
+        </div>
+      </a>
+      <a class="cat-card2" href="catalog/noutbuki-kompyutery.html">
+        <div class="cat-card2__media">
+          <img src="images/stock/banner_new_devices_mix_600x600.jpg" alt="Ноутбуки и компьютеры в наличии в салоне D&amp;V STORE" loading="lazy">
+          <span class="cat-card2__arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="cat-card2__body">
+          <h3 class="cat-card2__title">Ноутбуки и компьютеры</h3>
+          <p class="cat-card2__meta">49 моделей · 52 позиции</p>
+          <p class="cat-card2__price">от 57 280 ₽ · цены по рынку</p>
         </div>
       </a>
       <a class="cat-card2" href="catalog/aksessuary.html">
         <div class="cat-card2__media">
-          <img loading="eager" src="images/store/showcase_accessories_sq.jpg" alt="Полки с часами и аксессуарами в салоне D&amp;V STORE" loading="lazy">
+          <img src="images/store/showcase_accessories_2_sq.jpg" alt="Аксессуары в наличии в салоне D&amp;V STORE" loading="lazy">
           <span class="cat-card2__arrow" aria-hidden="true">→</span>
         </div>
         <div class="cat-card2__body">
-          <h3 class="cat-card2__title">Часы и аксессуары</h3>
-          <p class="cat-card2__meta">13 моделей</p>
-          <p class="cat-card2__price">от 1 690 ₽</p>
+          <h3 class="cat-card2__title">Аксессуары</h3>
+          <p class="cat-card2__meta">183 модели · 187 позиций</p>
+          <p class="cat-card2__price">от 280 ₽ · цены по рынку</p>
+        </div>
+      </a>
+      <a class="cat-card2" href="catalog/tovary-dlya-doma.html">
+        <div class="cat-card2__media">
+          <img src="images/store/lounge_zone_sq.jpg" alt="Товары для дома в наличии в салоне D&amp;V STORE" loading="lazy">
+          <span class="cat-card2__arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="cat-card2__body">
+          <h3 class="cat-card2__title">Товары для дома</h3>
+          <p class="cat-card2__meta">100 моделей · 100 позиций</p>
+          <p class="cat-card2__price">от 890 ₽ · цены по рынку</p>
+        </div>
+      </a>
+      <a class="cat-card2" href="catalog/krasota-i-zdorove.html">
+        <div class="cat-card2__media">
+          <img src="images/store/interior_showcase_wall_sq.jpg" alt="Красота и здоровье в наличии в салоне D&amp;V STORE" loading="lazy">
+          <span class="cat-card2__arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="cat-card2__body">
+          <h3 class="cat-card2__title">Красота и здоровье</h3>
+          <p class="cat-card2__meta">38 моделей · 94 позиции</p>
+          <p class="cat-card2__price">от 8 750 ₽ · цены по рынку</p>
+        </div>
+      </a>
+      <a class="cat-card2" href="catalog/vse-modeli.html">
+        <div class="cat-card2__media">
+          <img src="images/store/showcase_mixed_sq.jpg" alt="Все модели техники D&amp;V STORE" loading="lazy">
+          <span class="cat-card2__arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="cat-card2__body">
+          <h3 class="cat-card2__title">Все модели</h3>
+          <p class="cat-card2__meta">807 моделей · 1103 позиции</p>
+          <p class="cat-card2__price">от 280 ₽</p>
         </div>
       </a>
       <a class="cat-card2" href="catalog/bu.html">
         <div class="cat-card2__media">
-          <img loading="eager" src="images/store/showcase_mixed_sq.jpg" alt="Витрина салона: смартфоны разных моделей с ценниками" loading="lazy">
+          <img src="images/store/showcase_mixed_sq.jpg" alt="Витрина салона: смартфоны разных моделей с ценниками" loading="lazy">
           <span class="cat-card2__arrow" aria-hidden="true">→</span>
         </div>
         <div class="cat-card2__body">
@@ -546,27 +634,148 @@
   <div class="wrap">
     <div class="eyebrow">Витрина</div>
     <h2>Каталог товаров</h2>
-    <p class="lead">Актуальные цены и наличие в салоне. Найдите модель поиском или отфильтруйте по бренду —
-    полный каталог доступен в разделах <a class="gold" href="catalog/smartfony.html">Смартфоны</a>,
-    <a class="gold" href="catalog/planshety.html">Планшеты</a>, <a class="gold" href="catalog/aksessuary.html">Аксессуары</a>,
-    <a class="gold" href="catalog/bu.html">Б/у витрина в салоне</a>.</p>
-    <p class="lead" style="margin-top:12px">В витрине ниже — только <b>новые</b> устройства с ценами.
+    <p class="lead">Полный ассортимент D&amp;V STORE — по разделам каталога.
+    <a class="gold" href="catalog/smartfony.html">Смартфоны</a>, <a class="gold" href="catalog/planshety.html">Планшеты</a>, <a class="gold" href="catalog/chasy-naushniki-kamery.html">Часы, наушники и камеры</a>, <a class="gold" href="catalog/igrovye-pristavki.html">Игровые приставки</a>, <a class="gold" href="catalog/noutbuki-kompyutery.html">Ноутбуки и компьютеры</a>, <a class="gold" href="catalog/aksessuary.html">Аксессуары</a>, <a class="gold" href="catalog/tovary-dlya-doma.html">Товары для дома</a>, <a class="gold" href="catalog/krasota-i-zdorove.html">Красота и здоровье</a>, <a class="gold" href="catalog/bu.html">Б/у витрина в салоне</a></p>
+    <p class="lead" style="margin-top:12px">В витрине ниже — только <b>новые</b> устройства с нашими ценами.
     Б/у техника живёт в салоне: модель, комплект и цена — по запросу в
     <a class="gold" href="https://t.me/DV_STORE_ORDER">Telegram</a>.</p>
-    <div class="filters" style="margin-top:22px">
-      <input type="search" id="q" placeholder="Поиск: iPhone 15 Pro, Samsung, 256 ГБ…" aria-label="Поиск по каталогу">
-      <select id="brand" aria-label="Фильтр по бренду"><option value="">Все бренды</option></select>
+    В каталоге — <b>807 моделей</b> (1103 позиций). Цены — по каждой модели, памяти и цвету: свои цены помечены отдельно, остальное — цена по рынку.
+    <div class="lp-grid">
+      <article class="lp-card">
+        <a class="lp-card__media" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20iPhone%2018%20Pro%20Max%20256%20%D0%93%D0%91" target="_blank" rel="noopener">
+          <img src="images/products/photo_36.jpg" alt="iPhone 18 Pro Max" loading="lazy">
+        </a>
+        <div class="lp-card__body">
+          <span class="lp-card__brand">Apple</span>
+          <h3 class="lp-card__title">iPhone 18 Pro Max</h3>
+          <p class="lp-card__meta">4 цвета · 8 вариантов</p>
+          <div class="lp-card__price">от 120 950 ₽</div>
+          <div class="lp-card__dots"><span class="lp-dot" style="background:#1c1c1e" title="Black"></span><span class="lp-dot" style="background:#6f7d8c" title="Burgundy"></span><span class="lp-dot" style="background:#d5e3ea" title="Glacier Blue"></span><span class="lp-dot" style="background:#d8d8d8" title="Silver"></span></div>
+          <div class="lp-card__actions">
+            <a class="btn btn--gold btn--sm" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20iPhone%2018%20Pro%20Max%20256%20%D0%93%D0%91" target="_blank" rel="noopener">Заказать</a>
+            
+          </div>
+        </div>
+      </article>
+      <article class="lp-card">
+        <a class="lp-card__media" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20iPhone%2018%20Pro%20256%20%D0%93%D0%91" target="_blank" rel="noopener">
+          <img src="images/products/photo_46.jpg" alt="iPhone 18 Pro" loading="lazy">
+        </a>
+        <div class="lp-card__body">
+          <span class="lp-card__brand">Apple</span>
+          <h3 class="lp-card__title">iPhone 18 Pro</h3>
+          <p class="lp-card__meta">4 цвета · 8 вариантов</p>
+          <div class="lp-card__price">от 113 950 ₽</div>
+          <div class="lp-card__dots"><span class="lp-dot" style="background:#1c1c1e" title="Black"></span><span class="lp-dot" style="background:#6f7d8c" title="Burgundy"></span><span class="lp-dot" style="background:#d5e3ea" title="Glacier Blue"></span><span class="lp-dot" style="background:#d8d8d8" title="Silver"></span></div>
+          <div class="lp-card__actions">
+            <a class="btn btn--gold btn--sm" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20iPhone%2018%20Pro%20256%20%D0%93%D0%91" target="_blank" rel="noopener">Заказать</a>
+            
+          </div>
+        </div>
+      </article>
+      <article class="lp-card">
+        <a class="lp-card__media" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20Galaxy%20Tab%20S10%20FE%2B%205G%208/128%20%D0%93%D0%91" target="_blank" rel="noopener">
+          <img src="images/products/photo_171.jpg" alt="Galaxy Tab S10 FE+ 5G" loading="lazy">
+        </a>
+        <div class="lp-card__body">
+          <span class="lp-card__brand">Samsung</span>
+          <h3 class="lp-card__title">Galaxy Tab S10 FE+ 5G</h3>
+          <p class="lp-card__meta">2 цвета · 3 варианта</p>
+          <div class="lp-card__price">от 62 750 ₽</div>
+          <div class="lp-card__dots"><span class="lp-dot" style="background:#d8d8d8" title="Silver"></span><span class="lp-dot" style="background:#3b6fd4" title="Blue"></span></div>
+          <div class="lp-card__actions">
+            <a class="btn btn--gold btn--sm" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20Galaxy%20Tab%20S10%20FE%2B%205G%208/128%20%D0%93%D0%91" target="_blank" rel="noopener">Заказать</a>
+            
+          </div>
+        </div>
+      </article>
+      <article class="lp-card">
+        <a class="lp-card__media" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20Pad%208%208/128%20%D0%93%D0%91" target="_blank" rel="noopener">
+          <img src="images/products/photo_174.jpg" alt="Pad 8" loading="lazy">
+        </a>
+        <div class="lp-card__body">
+          <span class="lp-card__brand">Xiaomi</span>
+          <h3 class="lp-card__title">Pad 8</h3>
+          <p class="lp-card__meta">2 цвета · 2 варианта</p>
+          <div class="lp-card__price">35 550 ₽</div>
+          <div class="lp-card__dots"><span class="lp-dot" style="background:#3b6fd4" title="Blue"></span><span class="lp-dot" style="background:#2f6b52" title="Pine Green"></span></div>
+          <div class="lp-card__actions">
+            <a class="btn btn--gold btn--sm" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20Pad%208%208/128%20%D0%93%D0%91" target="_blank" rel="noopener">Заказать</a>
+            
+          </div>
+        </div>
+      </article>
+      <article class="lp-card">
+        <a class="lp-card__media" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5%20%D1%87%D0%B0%D1%81%D1%8B%20Samsung%20Galaxy%20Watch%20Ultra%2047mm%20LTE" target="_blank" rel="noopener">
+          <img src="images/products/photo_156.jpg" alt="Умные часы Samsung Galaxy Watch Ultra 47mm LTE" loading="lazy">
+        </a>
+        <div class="lp-card__body">
+          <span class="lp-card__brand"></span>
+          <h3 class="lp-card__title">Умные часы Samsung Galaxy Watch Ultra 47mm LTE</h3>
+          <p class="lp-card__meta">Titanium Blue</p>
+          <div class="lp-card__price">28 950 ₽</div>
+          <div class="lp-card__dots"><span class="lp-dot" style="background:#4a6f96" title="Titanium Blue"></span></div>
+          <div class="lp-card__actions">
+            <a class="btn btn--gold btn--sm" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5%20%D1%87%D0%B0%D1%81%D1%8B%20Samsung%20Galaxy%20Watch%20Ultra%2047mm%20LTE" target="_blank" rel="noopener">Заказать</a>
+            
+          </div>
+        </div>
+      </article>
+      <article class="lp-card">
+        <a class="lp-card__media" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5%20%D1%87%D0%B0%D1%81%D1%8B%20Samsung%20Galaxy%20Watch%208%20Classic%2046mm" target="_blank" rel="noopener">
+          <img src="images/products/photo_157.jpg" alt="Умные часы Samsung Galaxy Watch 8 Classic 46mm" loading="lazy">
+        </a>
+        <div class="lp-card__body">
+          <span class="lp-card__brand"></span>
+          <h3 class="lp-card__title">Умные часы Samsung Galaxy Watch 8 Classic 46mm</h3>
+          <p class="lp-card__meta">White</p>
+          <div class="lp-card__price">23 550 ₽</div>
+          <div class="lp-card__dots"><span class="lp-dot" style="background:#f2f2f2" title="White"></span></div>
+          <div class="lp-card__actions">
+            <a class="btn btn--gold btn--sm" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5%20%D1%87%D0%B0%D1%81%D1%8B%20Samsung%20Galaxy%20Watch%208%20Classic%2046mm" target="_blank" rel="noopener">Заказать</a>
+            
+          </div>
+        </div>
+      </article>
+      <article class="lp-card">
+        <a class="lp-card__media" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20Sony%20PlayStation%205%20Pro%20Digital%20Edition%202%20%D0%A2%D0%91" target="_blank" rel="noopener">
+          <img src="images/products/photo_110.jpg" alt="Sony PlayStation 5 Pro Digital Edition" loading="lazy">
+        </a>
+        <div class="lp-card__body">
+          <span class="lp-card__brand"></span>
+          <h3 class="lp-card__title">Sony PlayStation 5 Pro Digital Edition</h3>
+          <p class="lp-card__meta">2 ТБ</p>
+          <div class="lp-card__price">152 950 ₽</div>
+          
+          <div class="lp-card__actions">
+            <a class="btn btn--gold btn--sm" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20Sony%20PlayStation%205%20Pro%20Digital%20Edition%202%20%D0%A2%D0%91" target="_blank" rel="noopener">Заказать</a>
+            
+          </div>
+        </div>
+      </article>
+      <article class="lp-card">
+        <a class="lp-card__media" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20PlayStation%205%20Pro%20Digital%20Edition%202Tb%202%20%D0%A2%D0%91" target="_blank" rel="noopener">
+          <img src="images/products/own_72e67eda2f.jpg" alt="PlayStation 5 Pro Digital Edition 2Tb" loading="lazy">
+        </a>
+        <div class="lp-card__body">
+          <span class="lp-card__brand">Sony</span>
+          <h3 class="lp-card__title">PlayStation 5 Pro Digital Edition 2Tb</h3>
+          <p class="lp-card__meta">2 ТБ · Black</p>
+          <div class="lp-card__price">152 950 ₽</div>
+          <div class="lp-card__dots"><span class="lp-dot" style="background:#1c1c1e" title="Black"></span></div>
+          <div class="lp-card__actions">
+            <a class="btn btn--gold btn--sm" href="https://t.me/DV_STORE_ORDER?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20PlayStation%205%20Pro%20Digital%20Edition%202Tb%202%20%D0%A2%D0%91" target="_blank" rel="noopener">Заказать</a>
+            
+          </div>
+        </div>
+      </article>
     </div>
-    <div class="brandbar" id="brandbar"></div>
-    <div class="catalog__toolbar">
-      <p class="lead" id="catalogCount" style="margin:0"></p>
-      <button class="btn btn--ghost btn--sm" type="button" id="priceRefresh">Обновить цены</button>
-    </div>
-    <p class="price-status" id="priceStatus">Цены обновляются автоматически каждый день. Можно обновить прямо сейчас.</p>
-    <div class="products" data-catalog="all" data-limit="12" data-require-photo="1" data-counter-target="catalogCount"></div>
     <p class="lead price-note">Цены и наличие обновляются автоматически, носят справочный характер. Итоговую цену и наличие подтверждает менеджер в салоне. Позиции с бейджем «цена по рынку» — ориентировочная цена, уточняйте её в салоне; сами товары есть в наличии.</p>
     <div class="cta-row">
-      <a class="btn btn--ghost" href="catalog/smartfony.html">Весь каталог</a>
+      <a class="btn btn--gold btn--sm" href="catalog/vse-modeli.html">Все модели</a>
+      <a class="btn btn--ghost btn--sm" href="catalog/smartfony.html">Смартфоны</a>
+      <a class="btn btn--ghost btn--sm" href="catalog/planshety.html">Планшеты</a>
+      <a class="btn btn--ghost btn--sm" href="catalog/bu.html">Б/у витрина</a>
     </div>
   </div>
 </section>
@@ -641,9 +850,15 @@
       <div>
         <h4>Каталог</h4>
         <ul>
-          <li><a href="catalog/smartfony.html">Смартфоны</a></li>
-          <li><a href="catalog/planshety.html">Планшеты</a></li>
-          <li><a href="catalog/aksessuary.html">Аксессуары</a></li>
+          <li><a href="catalog/smartfony.html">Смартфоны (55 моделей)</a></li>
+          <li><a href="catalog/planshety.html">Планшеты (9 моделей)</a></li>
+          <li><a href="catalog/chasy-naushniki-kamery.html">Часы, наушники и камеры (358 моделей)</a></li>
+          <li><a href="catalog/igrovye-pristavki.html">Игровые приставки (15 моделей)</a></li>
+          <li><a href="catalog/noutbuki-kompyutery.html">Ноутбуки и компьютеры (49 моделей)</a></li>
+          <li><a href="catalog/aksessuary.html">Аксессуары (183 модели)</a></li>
+          <li><a href="catalog/tovary-dlya-doma.html">Товары для дома (100 моделей)</a></li>
+          <li><a href="catalog/krasota-i-zdorove.html">Красота и здоровье (38 моделей)</a></li>
+          <li><a href="catalog/vse-modeli.html">Все модели (807 моделей)</a></li>
           <li><a href="catalog/bu.html">Б/у витрина в салоне</a></li>
         </ul>
       </div>
@@ -698,9 +913,6 @@
 <script src="assets/js/motion.js"></script>
 <script src="assets/js/anim.js"></script>
 <script src="assets/js/products.js"></script>
-<script src="assets/js/catalog_data.js"></script>
-<script src="assets/js/catalog_photos.js"></script>
-<script src="assets/js/catalog.js"></script>
 <script src="assets/js/trade.js"></script>
 <script src="assets/js/assistant.js" defer></script>
 
