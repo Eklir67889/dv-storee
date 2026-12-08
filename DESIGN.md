@@ -62,4 +62,3 @@ H1 — `clamp(30px, 5.2vw, 54px)`, интерлиньяж 1.15, трекинг �
 - Локальная сборка: `build_dvstore_v2.py` (Python 3.12, /home/sandbox/venv), вход — `dv_store_shop_bot/data/seed.json`
   и `/workspace/tmp/photos`. Сборка детерминирована: две сборки дают одинаковый md5 `index.html`.
 - Синхронизация с live: workflow `.github/workflows/import-site.yml` тянет файлы с `https://dv-store.ru`,
-  вычищает вставку Spru (строка с `spru.site/badge.js` и поле `_gotcha`) и подчищает устаревшие файлы.
