@@ -342,14 +342,18 @@
 .lp-modal__title{margin:0;font-size:24px;font-weight:800;line-height:1.2}
 .lp-modal__sub{margin:0;color:var(--muted);font-size:14px}
 .lp-modal__price{font-size:30px;font-weight:800;color:var(--text);letter-spacing:-.01em}
-.lp-modal__badge{
+.lp-modal__badge,.lp-modal__note{
   align-self:flex-start;
+  margin:0;
   font-size:12px;
-  padding:4px 11px;
-  border-radius:999px;
-  background:rgba(212,175,55,.14);
-  color:var(--gold);
+  line-height:1.45;
+  padding:5px 12px;
+  border-radius:10px;
+  border:1px solid rgba(212,175,55,.28);
+  background:rgba(212,175,55,.07);
+  color:rgba(233,226,209,.82);
 }
+.lp-modal__note[hidden]{display:none}
 .lp-modal__group{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
 .lp-modal__group[hidden]{display:none}
 .lp-modal__group .lp-chips{flex:0 0 auto;width:100%}

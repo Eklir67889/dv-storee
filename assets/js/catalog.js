@@ -1,8 +1,9 @@
 /* D&V STORE — витрина каталога.
-   Данные: свой прайс (dv-store.ru) + рыночный прайс (li-phone.ru).
-   Приоритет: если модель есть в своём прайсе — цена своя, рыночная не перебивает.
-   Рыночные позиции помечаются бейджем «цена по рынку» (это про итоговую цену,
-   а не про наличие: такие позиции тоже есть у нас в салоне).
+   Данные: актуальный прайс (assets/data/prices.json): свои цены D&V STORE
+   и цены московской розницы новых устройств.
+   Приоритет: если модель есть в своём прайсе — показываем свою цену.
+   Бейджей «цена по рынку» на карточках нет: единая честная сноска о источнике
+   цен стоит в шапке раздела и рядом с ценой в модалке.
 */
 (function () {
   "use strict";
@@ -156,9 +157,6 @@
   function cardHtml(p) {
     var meta = [p.memory, p.color].filter(Boolean).join(" · ");
     var badges = '<span class="badge badge--stock">' + esc(p.stock || "В наличии") + "</span>";
-    if (p.source === "market") {
-      badges += '<span class="badge badge--market">Цена по рынку</span>';
-    }
     var old = p.old_price && p.old_price > p.price
       ? '<span class="product__old">' + money(p.old_price) + "</span>" : "";
     return (
