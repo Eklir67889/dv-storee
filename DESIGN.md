@@ -58,7 +58,8 @@ H1 — `clamp(30px, 5.2vw, 54px)`, интерлиньяж 1.15, трекинг �
 ## 7. Технические заметки
 - Цены в реальном времени: `https://dvstore-prices.spru.run/api/prices`.
 - Заявки: `POST /f/buyout` (форма `data-spru-form`), обработчик скрытого поля `_gotcha` добавляется Pages-интеграцией.
-- Локальная сборка: `build_dvstore_v2.py` (Python 3.12, /home/sandbox/venv), вход — `dv_store_shop_bot/data/seed.json`
-  и `/workspace/tmp/photos`. Сборка детерминирована: две сборки дают одинаковый md5 `index.html`.
+- Локальная сборка: скрипт `build_dvstore_v2.py` (Python 3.12, /home/sandbox/venv), вход — `dv_store_shop_bot/data/seed.json`
+  и `/workspace/tmp/photos`. Скрипт живёт в рабочей папке Pages-источника и в репозиторий не коммитится:
+  в репозитории лежит только собранный сайт. Сборка детерминирована — две сборки дают одинаковый md5 `index.html`.
 - Синхронизация с live: workflow `.github/workflows/import-site.yml` тянет файлы с `https://dv-store.ru`,
   вычищает вставку Spru (бейдж-скрипт и honeypot-поле `_gotcha`) и подчищает устаревшие файлы.
