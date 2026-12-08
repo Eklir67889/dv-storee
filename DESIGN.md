@@ -1,72 +1,65 @@
-# D&V STORE — design brief
+# D&V STORE — дизайн-бриф (актуальное состояние)
 
-## 1. Visual Theme & Atmosphere
-Тёмный «серый графит» с золотом: магазин выкупленного и нового техники, где приём идёт при стойке с подсветкой.
-Ощущение — точный, спокойный, слегка премиальный инструмент, а не витрина с кричащей скидкой. Плотная типографика,
-тонкие линии 1px, минимум декоративных теней.
+## 1. Позиционирование
+D&V STORE (dv-store.ru) — магазин новой и выкупленной техники в Москве. Сайт должен ощущаться как
+точный, спокойный, слегка премиальный инструмент подбора, а не как витрина с кричащей скидкой.
+Плотная типографика, тонкие линии 1px, минимум декоративных теней.
 
-## 2. Color Palette & Roles
+## 2. Тема: black & gold
 - `#0b0b0b` — фон страницы (графит)
 - `#101010` — альтернативные секции
 - `#151515` / `#1c1c1c` — карточки и поверхности
 - `#2a2a2a` — линии и границы
-- `#d4af37` — золото: акцент, цены, CTA, номера и заголовки-акценты
+- `#d4af37` — золото: акцент, цены, CTA, номера, один акцент в H1
 - `#f2f2f0` — основной текст, `#a5a5a0` — вторичный текст
-Золото используется дозированно: цена, один акцент в H1, счётчики, иконки контактов.
 
-## 3. Typography
-Системный стек: `Inter, Segoe UI, system-ui, -apple-system, Arial` — без внешних CDN и self-hosted шрифтов.
-H1 — clamp(30px, 5.2vw, 54px), плотный интерлиньяж 1.15, трекинг −0.01em. Мелкие подписи (eyebrow, метки)
-набраны капителью с разрядкой 0.12–0.16em.
+Золото дозировано: цена, один акцент в H1, счётчики, иконки контактов.
+Типографика — системный стек `Inter, Segoe UI, system-ui, -apple-system, Arial`, без внешних CDN.
+H1 — `clamp(30px, 5.2vw, 54px)`, интерлиньяж 1.15, трекинг −0.01em; подписи — капитель с разрядкой 0.12–0.16em.
 
-## 4. Spacing & Layout
-Контейнер 1200px, поля 18px. Секции — clamp(44px, 7vw, 86px). Сетки: 4 колонки на десктопе,
-2 на планшете, 1 на мобильном. Радиусы 10–18px, карточки на графитовых поверхностях.
+## 3. Структура разделов
+- `index.html` — главная: hero, плитки категорий с новыми обложками, блок «О компании» с фото входа
+  салона `images/store/facade_entrance.jpg`, блок заявки на выкуп (`POST /f/buyout`).
+- `akcii.html` — акции и спецпредложения.
+- `uslugi.html` — услуги: выкуп техники, ремонт и оплата.
+- `catalog/` — 10 страниц категорий: smartphones, planshety, aksessuary, bu, vse-modeli,
+  chasy-naushniki-kamery, igrovye-pristavki, noutbuki-kompyutery, tovary-dlya-doma, krasota-i-zdorove.
+- `docs/` — privacy, terms, consent.
+- `assets/css/` — style, categories, lp, premium, anim, nobadge.
+- `assets/js/` — catalog, catalog_data, products, site, trade, motion, anim, assistant, lead, lp.
+- `assets/data/` — prices.json, photos.json, own_photo_map.json, market_ipoint.json,
+  ipoint_photos_manifest.json, catalog_photos_manifest.json, illustr_photos_manifest.json,
+  store_photos_manifest.json.
+- `images/` — products (фото товаров), ipoint (рыночные товары), illustr (баннеры), tiles (новые обложки
+  категорий), brands (логотипы), store (вход), stock (фото работ), placeholder.svg.
 
-## 5. Components & Patterns
-Кнопки: `.btn--gold` (заливка золотом, тёмный текст), `.btn--ghost` (граница). Карточки товаров:
-фото 1:1, бренд капителью, название, память/цвет, тег «Б/У», цена золотом. Калькулятор —
-тёмная панель `.calc` с сеткой полей и крупным результатом. Чипы фактов в хиро. Никаких вложенных карточек.
+## 4. Что изменилось в текущей ревизии
+- Новые обложки категорий (`images/tiles/*.jpg`, иллюстрации `images/illustr/*.jpg`).
+- Премиальная тёмная тема (black & gold): `assets/css/premium.css`, `assets/css/lp.css`.
+- Раздел «О компании» с фото входа `images/store/facade_entrance.jpg`.
+- Галерея салона удалена: страница-галерея и её медиа (`images/store/showcase_*`,
+  `images/store/banner_new_showcase.jpg`, `images/catalog/*`) больше не входят в сборку.
+- Фото товаров вынесены в `images/products/` (`own_*` — фирменные съёмки, `photo_*` — рабочие фото),
+  рыночные позиции — в `images/ipoint/`.
 
-## 6. Imagery & Iconography
-Реальные фотографии салона (10 шт., images/store/) и товаров (images/products/, 201 шт.) — никаких стоковых
-и сгенерированных изображений. Иконки — только текстовые глифы и символы, единый «вектор»: ☎ ✈ ⌂ ◷ ◎.
+## 5. Каталог и медиа
+Каталог рендерится из `assets/data/prices.json` + `assets/js/catalog.js`.
+Фото товара: `item.photo`, иначе карта `PHOTOS`, иначе логотип бренда (`images/brands/*.svg`),
+иначе `images/placeholder.svg`.
+Финальная карточка варианта берёт фото из `assets/js/products.js` (данные вариантов).
 
-## 7. Motion & Interaction
-Только 150–200ms переходы: hover на карточках (подъём 3px, золотая граница), фокус-кольцо золотом 2px,
-плавная прокрутка к якорям с учётом высоты шапки. Никаких автоплеящих каруселей.
+## 6. Источники фото и лицензии
+- `images/brands/*.svg` — официальные логотипы брендов.
+- `images/products/own_*` — собственные фирменные съёмки D&V STORE, лицензия владельца.
+- `images/products/photo_*` и `images/store/*` — рабочие фото магазина, лицензия владельца.
+- `images/ipoint/*` — фото с i-point (avito/i-point): лицензия **не подтверждена**, использовать с осторожностью.
+- Фоны и стоковые иллюстрации — Pexels (free license), атрибуция ведётся в `CREDITS-photos.md`.
+- `images/illustr/*` — иллюстрации с Wikimedia Commons и Pexels, авторы указаны в `CREDITS-photos.md`.
 
-## 8. Voice & Tone
-Короткие конкретные утверждения с цифрами: «5 минут», «15 минут», «от 5 000 ₽», «2021 год и новее», «10:00–22:00».
-Без превосходных степеней, без обещаний гарантии там, где её нет. Оценка всегда подаётся как предварительная.
-
-## 9. Anti-patterns
-Нет градиентных «стеклянных» панелей, нет emoji-иллюстраций товаров, нет выдуманных отзывов и реквизитов,
-нет фейковых счётчиков, нет «Get Started»-кнопок, нет вложенных карточек, нет внешних CDN.
-
----
-## Ship Report
-Refs read: /opt/skills/pages/SKILL.md, /opt/skills/pages/references/forms.md, /opt/skills/web-design/SKILL.md, /opt/skills/python/SKILL.md
-Default kit: тёмный tech-landing «графит + золото» → shipped: тот же тон, но с плотной сеткой карточек-товаров, живым калькулятором выкупа и фото салона вместо абстрактного хиро.
-Counterfactual: для любого магазина телефонов вышло бы либо синее «доверие», либо чёрно-золотое «премиум-люкс» без честного прайса → differs by: главный акцент на выкупе и разбитых устройствах, калькулятор из реального прайса, блок отзывов без выдуманных цитат.
-Memorable detail: в хиро — чипы с фактами сделки (5 минут / 15 минут / от 5 000 ₽ / от 100 ₽), а в блоке отзывов вместо цитат — счётчики 5.0 / 103 / 158+ со ссылкой на Яндекс Карты.
-Audit: 30/32, lowest dimension = Imagery (реальные фото салона ограничены 10 снимками) · fingerprints: 0 · accents in first viewport: 2
-Viewports: 375/768/1440 — browser screenshot, см. dvstore_site_test_notes.md · Ship: yes
-
-## Ship Report (обновление 05.12.2026)
-
-Refs read: web-design/SKILL.md, pages/SKILL.md, pages/references/forms.md, browser/SKILL.md
-Default kit: «тёмный лендинг с карточками и градиентной кнопкой» → shipped: графит #16181A + золото #9C6B1F, крупная типографика, монограмма-логотип, витрина-каталог с бейджами источника цены, память о бренде: модульный каталог и калькулятор выкупа как ядро страницы.
-Counterfactual: generic-конструктор с фото-слайдером и формой «оставьте номер» · differs by: ассортимент = выкуп техники, калькулятор trade-in, честные счётчики отзывов без выдуманных цитат.
-Memorable detail: бейдж источника цены «Цена по рынку» рядом с «В наличии» и кнопка «Обновить цены» у витрины.
-Audit: 26/32, lowest dimension icons=2 (в блоке выкупа остались 4 эмодзи-иконки — правка на типографику не сделана) · fingerprints: 1 (эмодзи-иконки) · accents in first viewport: 3
-Viewports: 375/768/1440 — browser CLI, живьём https://dv-store.spru.site/ · Ship: yes
-
-## Ship Report (главная по референсу li-phone.ru, 07.12.2026)
-
-Refs read: web-design/SKILL.md, pages/SKILL.md, browser/SKILL.md
-Default kit: «тёмный лендинг с секциями-карточками и золотой кнопкой» → shipped: та же палитра графит #0b0b0b + золото #d4af37, но композиция собрана как витрина салона: фото-хиро с чипами фактов, split-блоки (салон / ремонт / гарантия / trade-in), баннеры с фото поверх затемнения и карточки категорий.
-Counterfactual: generic-конструктор с фото-слайдером и формой «оставьте номер» · differs by: реальные фото салона, честные счётчики 5.0 / 103 / 176+ / 500+ без выдуманных цитат, быстрые CTA в калькулятор выкупа и Telegram.
-Memorable detail: чипы фактов сделки в хиро (5 минут / 15 минут / от 5 000 ₽ / 2021+ / 10:00–22:00) и баннер «Б/У устройства на витрине» с фото поверх затемнения.
-Audit: 30/32, lowest dimension = Imagery (10 реальных фото салона) · fingerprints: 0 · accents in first viewport: 3
-Viewports: 375/768/1440 — browser CLI, скриншоты в /workspace/files/shots/ · Ship: yes
+## 7. Интеграции
+- Цены в реальном времени: `https://dvstore-prices.spru.run/api/prices`.
+- Заявки: `POST /f/buyout` (форма `data-spru-form`), обработчик скрытого поля `_gotcha` добавляется Pages-интеграцией.
+- Локальная сборка: `build_dvstore_v2.py` (Python 3.12, /home/sandbox/venv), вход — `dv_store_shop_bot/data/seed.json`
+  и `/workspace/tmp/photos`. Сборка детерминирована: две сборки дают одинаковый md5 `index.html`.
+- Синхронизация с live: workflow `.github/workflows/import-site.yml` тянет файлы с `https://dv-store.ru`,
+  вычищает вставку Spru (строка с `spru.site/badge.js` и поле `_gotcha`) и подчищает устаревшие файлы.
