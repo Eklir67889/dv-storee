@@ -27,9 +27,34 @@ jobs:
           for f in $FILES; do
             mkdir -p "$(dirname "$f")"
             curl -fsSL "$BASE/$f" -o "$f"
-            sed -i -e 's#<script src="https://spru.site/badge.js"[^>]*></script>##' -e 's#<input type="text" name="_gotcha"[^>]*>##' "$f"
             echo "fetched $f ($(wc -c < "$f") bytes)"
           done
+
+      - name: Strip Spru badge and honeypot injection from text files
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, subprocess
+          files = subprocess.run(['git', 'ls-files'], capture_output=True, text=True,
+                                 check=True).stdout.split()
+          text_ext = ('.html', '.css', '.js', '.json', '.md', '.txt', '.xml', '.svg')
+          changed = 0
+          for path in files:
+              if not path.endswith(text_ext):
+                  continue
+              with open(path, encoding='utf-8', errors='replace') as fh:
+                  text = fh.read()
+              # Spru badge is injected as a whole line -> drop the line entirely
+              new = ''.join(line for line in text.splitlines(True)
+                            if 'spru.site/badge.js' not in line)
+              # honeypot field is injected inline -> remove the tag only
+              new = re.sub(r'<input type="text" name="_gotcha"[^>]*>', '', new)
+              if new != text:
+                  with open(path, 'w', encoding='utf-8') as fh:
+                      fh.write(new)
+                  changed += 1
+          print(f'stripped spru injection from {changed} files')
+          PY
 
       - name: Collect image list referenced by the downloaded build
         run: |
