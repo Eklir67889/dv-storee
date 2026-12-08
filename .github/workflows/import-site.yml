@@ -1,33 +1,95 @@
-name: import-site
+name: Sync D&V site build (live Pages)
+
 on:
   push:
-    branches: [feature/new-site]
+    branches:
+      - feature/new-site
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           ref: feature/new-site
-      - run: |
-          B=https://dv-store.ru
-          N='s#<script src=[^>]*badge.js[^>]*></script>##;s#<input type=.text. name=._gotcha.[^>]*>##'
-          g(){ mkdir -p $(dirname $1); if curl -fsSL $B/$1 -o $1; then sed -i -e "$N" $1; else git checkout -- $1 2>/dev/null; fi; }
-          for f in index.html uslugi.html akcii.html docs/*.html catalog/*.html assets/css/*.css assets/js/*.js assets/data/*.json CREDITS-photos.md; do g $f; done
-          git ls-files 'images/store/*' 'images/stock/*' > /tmp/i.txt
-          grep -ohE 'images/(store|stock|tiles)/[A-Za-z0-9_.-]+[.](jpg|jpeg|png|webp)' index.html uslugi.html akcii.html docs/*.html catalog/*.html assets/js/*.js >> /tmp/i.txt
-          sort -u -o /tmp/i.txt /tmp/i.txt
-          while read f; do mkdir -p $(dirname $f); curl -fsSL $B/$f -o $f || git checkout -- $f 2>/dev/null; done < /tmp/i.txt
-          grep -ohE 'images/catalog/[A-Za-z0-9_.-]+[.]jpg' assets/js/catalog_photos.js index.html uslugi.html akcii.html catalog/*.html > /tmp/c.txt
-          grep -ohE 'images/products/[A-Za-z0-9_.-]+[.](jpg|jpeg|png|webp)' assets/js/catalog_data.js assets/js/products.js index.html catalog/*.html > /tmp/r.txt
-          sort -u -o /tmp/c.txt /tmp/c.txt
-          sort -u -o /tmp/r.txt /tmp/r.txt
-          for f in $(cat /tmp/c.txt /tmp/r.txt); do mkdir -p $(dirname $f); curl -fsSL $B/$f -o $f || git checkout -- $f 2>/dev/null; done
-      - run: |
-          git config user.name spru-bot
-          git config user.email spru-bot@users.noreply.github.com
+          fetch-depth: 1
+
+      - name: Sync site files from live Pages build
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, os, re, sys, urllib.parse, urllib.request
+
+          BASE = "https://dv-store.ru"
+          MANIFEST = "sync-manifest.txt"
+          TEXT_EXT = (".html", ".js", ".css", ".json", ".md", ".xml", ".txt", ".svg")
+
+          BADGE = re.compile(r'<script src="https://spru\.site/badge\.js"[^>]*></script>\n?')
+          GOTCHA = re.compile(r'<input type="text" name="_gotcha"[^>]*>')
+
+          def strip(text):
+              return GOTCHA.sub("", BADGE.sub("", text))
+
+          failures = []
+          count = 0
+          with open(MANIFEST, encoding="utf-8") as fh:
+              for raw in fh:
+                  raw = raw.rstrip("\n")
+                  if not raw.strip():
+                      continue
+                  digest, path = raw.split("  ", 1)
+                  url = BASE + "/" + urllib.parse.quote(path)
+                  try:
+                      with urllib.request.urlopen(url, timeout=60) as resp:
+                          data = resp.read()
+                  except Exception as exc:
+                      failures.append(f"{path}: download failed ({exc})")
+                      continue
+                  if path.endswith(TEXT_EXT):
+                      data = strip(data.decode("utf-8", "replace")).encode("utf-8")
+                  got = hashlib.md5(data).hexdigest()
+                  if got != digest:
+                      failures.append(f"{path}: md5 mismatch ({got} != {digest})")
+                      continue
+                  os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+                  with open(path, "wb") as out:
+                      out.write(data)
+                  count += 1
+          print(f"synced {count} files from live Pages")
+          if failures:
+              print("FAILED FILES:")
+              for line in failures:
+                  print(" -", line)
+              sys.exit(1)
+          PY
+
+      - name: Remove files that no longer belong to the site build
+        run: |
+          set -euo pipefail
+          if [ -f sync-delete.txt ]; then
+            while read -r f; do
+              [ -z "$f" ] && continue
+              if [ -e "$f" ]; then
+                git rm -q --ignore-unmatch "$f"
+                echo "removed $f"
+              fi
+            done < sync-delete.txt
+          fi
+
+      - name: Commit
+        run: |
+          git config user.name "spru-bot"
+          git config user.email "spru-bot@users.noreply.github.com"
           git add -A
-          git diff --staged --quiet || git commit -m 'feat: sync D&V STORE site build from live Pages' && git pull --rebase origin feature/new-site && git push origin feature/new-site
+          if git diff --staged --quiet; then
+            echo "no changes"
+          else
+            git commit -m "feat: sync D&V STORE site build from live Pages (new category covers, premium theme, 'О компании' with entrance photo, salon gallery removed)"
+            git pull --rebase origin feature/new-site
+            git push origin feature/new-site
+          fi
